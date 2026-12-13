@@ -1,0 +1,1043 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f3f5ef"><title>途途 · GuidePet</title><style>:root{--bg:#f0f6fc;--paper:#fff;--ink:#18374f;--muted:#778c9e;--line:#e5edf5;--green:#236da8;--mint:#e0f0ff;--orange:#f6a36f;--danger:#ae5349}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 "Segoe UI","Microsoft YaHei",sans-serif}button,input{font:inherit}button{cursor:pointer;color:inherit;border:0;background:none;transition:background .16s,transform .16s}button:disabled{opacity:.4;cursor:not-allowed}button:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid #f3ae6b;outline-offset:3px}button:active:not(:disabled){transform:translateY(1px)}[hidden]{display:none!important}.shell{max-width:1320px;margin:auto;padding:0 40px}header{height:95px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #dce9f4}.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink);font-weight:750;font-size:22px;letter-spacing:2px}.brand-icon{background:var(--ink);color:var(--mint);width:37px;height:40px;border-radius:13px 13px 13px 3px;display:grid;place-items:center;font-size:20px}.brand small{font-size:10px;letter-spacing:1.8px;font-weight:500;margin-left:9px}.connection{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}.connection i{width:7px;height:7px;border-radius:50%;background:#bbb}.connection.online i{background:#547b96;box-shadow:0 0 0 4px #d9e4ec}.banner{margin-top:16px;border-radius:12px;padding:10px 15px;background:#fff1d9;color:#80562e;font-size:12px}.banner button{float:right;text-decoration:underline}.hero{display:flex;align-items:center;justify-content:space-between;min-height:210px;padding:25px 15px 20px 0}.eyebrow{font-size:10px;letter-spacing:1.8px;color:var(--muted);font-weight:600}h1{font-size:clamp(26px,3vw,36px);letter-spacing:-1px;margin:10px 0 8px;font-weight:650}h2{font-size:18px;letter-spacing:-.4px;font-weight:650;margin:5px 0 0}.hero p{color:#778c9e;margin:0}.hero p span{display:inline-block;margin-left:15px;color:var(--green);font-size:12px}.pet{position:relative;width:140px;height:130px;transform:rotate(6deg);margin-right:35px}.ears{width:130px;height:83px;position:absolute;top:10px;background:var(--mint);border-radius:35px 38px 25px 26px;transform:rotate(-10deg)}.face{position:absolute;background:var(--ink);inset:29px 8px 28px 5px;border:8px solid #bfe1fa;border-radius:32px;display:flex;justify-content:center;align-items:center;gap:26px;box-shadow:0 7px 0 #9dcaec}.face b{height:14px;width:8px;background:#c5eeff;border-radius:10px}.face span{position:absolute;bottom:1px;left:50%;transform:translateX(-50%);color:#c5eeff;font-size:27px}.pet-shadow{position:absolute;width:112px;height:12px;border-radius:50%;background:#d6e7f5;top:125px;left:9px}.workspace{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(320px,1fr);gap:22px;align-items:start}.card{background:var(--paper);border:1px solid #dfebf5;border-radius:23px;overflow:hidden;box-shadow:0 4px 18px #18374f03}.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:23px 25px 19px}.live-dot{display:inline-block;width:6px;height:6px;background:#7893a6;vertical-align:middle;border-radius:50%;margin-left:5px}.segmented{background:#eaf2fa;padding:4px;border-radius:9px;display:flex;gap:2px}.segmented button{font-size:12px;padding:5px 11px;border-radius:6px;white-space:nowrap}.segmented button[aria-pressed=true]{background:#fff;box-shadow:0 2px 5px #18374f10}.map-wrap{position:relative;margin:0 17px;background:#f2f8ff;border:1px solid #e3ebf0;border-radius:15px;height:348px;overflow:hidden}canvas{width:100%;height:100%;display:block;touch-action:pan-y}.map-label,.map-scale{position:absolute;bottom:13px;pointer-events:none;color:#6b8293;font-size:10px;border-radius:6px;padding:4px 8px;background:#ffffffd9}.map-label{left:12px;max-width:72%}.map-scale{right:12px}.pose-row{display:grid;grid-template-columns:repeat(4,1fr);padding:23px 25px 16px}.pose-row>div{border-right:1px solid var(--line);padding-left:19px;min-width:0}.pose-row>div:first-child{padding-left:0}.pose-row>div:last-child{border:0}.pose-row span,.sensor-grid span{display:block;color:var(--muted);font-size:11px}.pose-row strong{display:block;font-size:23px;font-weight:600;margin-top:5px;font-variant-numeric:tabular-nums}.pose-row small{font-size:11px;font-weight:400;color:var(--muted)}.map-tools{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:0 25px 18px}.soft{padding:8px 12px;background:#eaf3fc;border-radius:8px;font-size:12px}.soft:hover{background:#dbeeff}.text-btn{font-size:12px;padding:6px;color:var(--green)}#poseQuality{margin-left:auto;font-size:10px;color:var(--muted)}.settings{border-top:1px solid var(--line);padding:0 25px;font-size:12px}.settings summary{cursor:pointer;list-style:none;padding:16px 0}.settings summary::-webkit-details-marker{display:none}.settings summary span{float:right;color:var(--muted);font-size:11px}.settings[open]{padding-bottom:17px}#desk{display:flex;align-items:end;gap:10px}label{font-size:11px;color:var(--muted)}#desk input{display:block;border:1px solid #d6dfe5;background:#f6f8fa;width:90px;padding:7px;border-radius:7px;margin-top:4px;color:var(--ink)}.hint{font-size:11px;color:var(--muted);line-height:1.7;margin:10px 0 0}.phone-line{display:flex;gap:12px;align-items:center;margin-top:20px}.phone-icon{width:37px;height:40px;background:#e7edf2;display:grid;place-items:center;border-radius:12px;font-size:28px}.phone-line p{font-size:11px;color:var(--muted);margin:3px 0}.button-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.pill{font-size:11px;border-radius:20px;padding:4px 10px;background:#eaf3fc;color:#5a6e7c;white-space:nowrap}.pill.active{background:#d8e5ef;color:#334e61}.control-card{padding-bottom:23px}.arm-button{margin:0 23px;width:calc(100% - 46px);display:flex;align-items:center;text-align:left;gap:12px;padding:14px;border:1px solid #dfe6eb;border-radius:13px;background:#f5f8fa}.arm-button>span:first-child{font-size:25px;color:#708797}.arm-button strong{font-size:13px;display:block;font-weight:600}.arm-button small{font-size:10px;display:block;color:var(--muted);margin-top:2px}.switch{margin-left:auto;border-radius:14px;width:33px;height:20px;background:#d1d9df;flex-shrink:0;padding:3px}.switch:before{content:"";display:block;width:14px;height:14px;border-radius:50%;background:#fff;transition:transform .2s}.arm-button[aria-pressed=true]{background:#e3edf4;border-color:#bacddb}.arm-button[aria-pressed=true] .switch{background:#546f83}.arm-button[aria-pressed=true] .switch:before{transform:translateX(13px)}.joystick-area{position:relative;height:256px;width:280px;margin:10px auto}.joystick{position:absolute;width:196px;height:196px;border-radius:50%;background:radial-gradient(circle,#edf3f7 0 54%,#e5edf2 55% 68%,#f6f8fa 69%);border:1px solid #d8e1e8;top:30px;left:42px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.joystick[aria-disabled=true]{opacity:.48}.joy-ring{position:absolute;inset:22px;border:1px dashed #c4d1db;border-radius:50%}.cross{position:absolute;background:#d6e0e7;left:50%;top:50%}.horizontal{height:1px;width:154px;transform:translate(-50%,-50%)}.vertical{width:1px;height:154px;transform:translate(-50%,-50%)}.knob{position:absolute;width:77px;height:77px;left:calc(50% - 38.5px);top:calc(50% - 38.5px);border-radius:50%;background:linear-gradient(145deg,#fff,#edf3f7);border:1px solid #d2dde4;box-shadow:0 8px 18px #3b495312,0 3px 0 #dbe4ea;display:grid;place-items:center;pointer-events:none}.knob span{font-size:27px;color:#4a6172}.direction{position:absolute;color:#7c91a0;font-size:10px}.top{top:6px;left:130px}.bottom{bottom:6px;left:130px}.left{top:118px;left:4px}.right{top:118px;right:4px}.speed-line{display:flex;justify-content:space-between;margin:3px 26px 6px;font-size:12px}.speed-line strong{font-size:12px}.speed{width:calc(100% - 52px);margin:6px 26px;accent-color:#537085;height:16px;cursor:pointer}.speed-caps{margin:0 26px;display:flex;justify-content:space-between;color:#879aa8;font-size:9px}.stop-button{display:block;margin:20px 23px 0;width:calc(100% - 46px);border-radius:11px;background:#f7ebe5;color:#9e5144;padding:12px;font-size:13px;font-weight:600}.stop-button:hover{background:#f1ddd4}.control-hint{margin:10px 23px 0;text-align:center}.bench-panel{margin:16px 23px 0;border-top:1px solid var(--line);padding-top:14px;font-size:12px}.bench-panel p{font-size:11px;color:var(--muted);line-height:1.6}.bench-buttons{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.bench-buttons button{background:#eaf2fa;padding:8px 3px;border-radius:7px;font-size:10px}.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:0 23px}.actions button{border:1px solid #dfe7ed;border-radius:12px;text-align:left;padding:12px;background:#f8fafc}.actions button:hover{background:#e9f0f5}.actions button>span{display:block;font-size:24px;color:#5c7384;line-height:1.2;margin-bottom:9px}.actions strong{display:block;font-weight:550;font-size:12px}.actions small{display:block;font-size:10px;color:var(--muted);margin-top:4px}.action-card>.hint{margin:14px 23px 20px}.muted{font-size:10px;color:var(--muted)}.tag{font-size:9px;font-weight:400;color:#667c8c;background:#e9eff4;border-radius:5px;padding:4px 6px;vertical-align:middle;margin-left:7px}.messages{height:142px;overflow-y:auto;padding:0 23px;scroll-behavior:smooth}.message{margin:0 0 9px;max-width:92%;padding:9px 12px;border-radius:12px 12px 12px 3px;background:#ebf1f5;font-size:12px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}.message.user{margin-left:auto;background:#dde7ee;border-radius:12px 12px 3px 12px}.quick-chat{display:flex;gap:5px;padding:8px 23px}.quick-chat button{font-size:10px;border:1px solid #dbe4eb;border-radius:16px;padding:4px 8px}#chat{display:flex;gap:8px;margin:0 23px}#chat input{min-width:0;flex:1;border:1px solid #dce5eb;border-radius:10px;padding:10px;background:#f7f9fb;font-size:11px;color:var(--ink)}#chat button{background:var(--ink);color:#dbe7ef;font-size:20px;width:37px;border-radius:10px}.assistant-card>.hint{margin:10px 23px 20px}.telemetry-card{grid-column:1/-1}.sensor-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding:0 25px 25px;gap:16px}.sensor-grid>div{border-right:1px solid var(--line);padding-right:10px}.sensor-grid>div:last-child{border:none}.sensor-grid strong{display:block;font-size:15px;font-weight:550;font-variant-numeric:tabular-nums;margin:10px 0 2px;white-space:nowrap}.sensor-grid small{font-size:10px;color:#8c9fac}footer{padding:28px 2px 35px;font-size:11px;color:#7e92a1;display:flex;justify-content:space-between}#toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);max-width:90vw;width:max-content;background:#24313bf2;color:#fff;padding:12px 20px;border-radius:12px;z-index:10;font-size:12px;box-shadow:0 7px 30px #24313b20}.marking{cursor:crosshair!important}@media(min-width:1000px){.map-card{grid-column:1;grid-row:1}.control-card{grid-column:2;grid-row:1}.action-card{grid-column:1}.assistant-card{grid-column:2}}@media(max-width:1050px){.shell{padding:0 24px}.workspace{gap:16px;grid-template-columns:minmax(0,1.35fr) minmax(310px,1fr)}.sensor-grid{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:23px}.sensor-grid>div:nth-child(3){border:0}.card-head{padding:21px 20px 17px}.pose-row{padding:20px}.pose-row>div{padding-left:10px}.pose-row strong{font-size:20px}.map-tools{padding:0 20px 16px}.actions{margin:0 18px;gap:6px}.actions button{padding:10px 8px}.hero p span{display:block;margin:6px 0 0}}@media(max-width:760px){.shell{padding:0 16px}header{height:73px}.brand{font-size:19px}.brand small{font-size:8px;display:block;margin:0;letter-spacing:1.6px}.brand-icon{width:34px;height:38px}.connection{font-size:10px}.hero{min-height:173px;padding:22px 0}.hero .eyebrow{font-size:8px;letter-spacing:1.2px}h1{font-size:25px;letter-spacing:-1px;margin:9px 0}.hero p{font-size:11px}.hero p span{font-size:10px}.pet{width:90px;height:105px;flex-shrink:0;transform:scale(.7) rotate(6deg);transform-origin:right center;margin:0 5px 0 0}.workspace{display:flex;flex-direction:column;gap:16px}.card{width:100%;border-radius:20px}.map-wrap{height:290px;margin:0 12px}.card-head{padding:20px 18px 16px}h2{font-size:16px}.eyebrow{font-size:9px}.pose-row{padding:18px}.pose-row strong{font-size:20px}.pose-row>div{padding-left:12px}.pose-row span{font-size:10px}.map-tools{padding:0 18px 16px;gap:5px}#poseQuality{width:100%;margin-top:4px}.settings{padding:0 18px}.control-card{padding-bottom:21px}.control-card .joystick-area{height:250px;margin:6px auto}.speed-line,.speed-caps{margin-left:24px;margin-right:24px}.actions{gap:8px}.actions button{padding:13px 10px}.actions strong{font-size:12px}.sensor-grid{padding:0 18px 20px;gap:18px 10px}.sensor-grid strong{font-size:12px}.sensor-grid span{font-size:9px}.sensor-grid small{font-size:9px}footer{display:block;font-size:10px;padding-bottom:28px}footer span{display:block;margin-top:4px}.banner button{float:none;margin-left:5px}.map-label{font-size:9px;max-width:67%}.map-scale{font-size:9px}.phone-line strong{font-size:12px}}@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+@media(max-width:760px){.pet .ears{width:90px}.pet-shadow{width:85px}}
+
+.mobile-only{display:none}#focusBar{position:fixed;z-index:31;top:0;left:0;right:0;height:42px;background:#24313a;color:#e6eff5;display:flex;align-items:center;justify-content:space-between;padding:0 15px;font-size:10px}#focusBar b{font-weight:400;color:#b1c6d5;margin-left:8px}#exitFocus{color:#e6eff5;font-size:12px;padding:8px}body.focus{overflow:hidden}
+@media(max-width:760px){.mobile-only{display:inline-block}body.focus .map-card{position:fixed;z-index:30;top:42px;left:0;width:100%;height:calc(42dvh - 42px);border:0;border-radius:0;padding:8px 10px;background:var(--bg)}body.focus .map-card .card-head,body.focus .pose-row,body.focus .map-tools,body.focus .settings{display:none}body.focus .map-wrap{height:100%;margin:0;border-radius:12px}body.focus .control-card{position:fixed;z-index:30;top:42dvh;bottom:0;left:0;width:100%;border:0;border-radius:0;overflow-y:auto;padding:10px 0 max(8px,env(safe-area-inset-bottom))}body.focus .control-card .card-head,body.focus .control-hint{display:none}body.focus .arm-button{padding:8px 12px;margin:0 18px;width:calc(100% - 36px)}body.focus .arm-button small{font-size:9px}body.focus .joystick-area{height:218px;margin:0 auto}body.focus .joystick{width:170px;height:170px;left:55px;top:24px}body.focus .direction.top{top:3px}body.focus .direction.bottom{bottom:0}body.focus .direction.left,body.focus .direction.right{top:99px}body.focus .speed-line{margin-top:4px}body.focus .speed-caps{display:none}body.focus .stop-button{margin-top:8px;padding:10px}body.focus .bench-panel{margin-top:9px}body.focus .bench-panel p{margin:3px 0}body.focus .bench-panel>strong{display:none}}
+@media(max-height:730px) and (max-width:760px){body.focus .map-card{height:calc(38dvh - 42px)}body.focus .control-card{top:38dvh}body.focus .joystick-area{height:188px}body.focus .joystick{width:150px;height:150px;left:65px;top:20px}body.focus .direction.left,body.focus .direction.right{top:85px}body.focus .arm-button small{display:none}}
+
+.phone-badge{position:absolute;top:12px;left:12px;border-radius:7px;background:#fffbf0e8;border:1px solid #eddfcf;padding:5px 8px;color:#9b724c;font-size:10px;pointer-events:none}
+
+.mission-card{grid-column:1/-1}.mission-content{padding:0 25px 23px}.mission-intro{margin:0 0 18px;color:var(--muted)}.health-strip{display:flex;flex-wrap:wrap;gap:12px 30px;background:#eff7ff;padding:13px 16px;border-radius:12px;font-size:12px}.health-strip b{color:var(--green);margin-left:6px}.ground-check{display:flex;align-items:center;gap:8px;margin:17px 0;font-size:12px}.ground-check input{width:18px;height:18px;accent-color:var(--green)}.primary{background:var(--green);color:white;padding:9px 15px;border-radius:9px;font-size:12px}.course-head{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line);margin-top:18px;padding-top:10px}.course-head h3{font-size:15px}.course-head span,.course-progress{font-size:11px;color:var(--muted)}#courseForm label{display:block;font-size:12px;color:var(--muted)}textarea{display:block;width:100%;max-width:100%;resize:vertical;border:1px solid #dbe7f2;border-radius:10px;background:#f9fcff;padding:10px;margin:7px 0 12px;color:var(--ink);font:13px/1.6 monospace}.course-progress{display:flex;justify-content:space-between;gap:15px;margin:14px 0}.sensor-foot{padding:0 25px 15px}.mission-content details summary{font-size:12px;cursor:pointer}.face b{animation:tutu-blink 4.5s infinite}@keyframes tutu-blink{0%,42%,48%,100%{transform:scaleY(1)}45%{transform:scaleY(.12)}}@media(prefers-reduced-motion:reduce){.face b{animation:none}}@media(max-width:760px){.mission-content{padding:0 18px 18px}.course-head{align-items:start}.course-head span{max-width:110px;text-align:right}.health-strip{gap:10px 16px}.course-progress{flex-direction:column;gap:4px}}
+
+.drive-reason{margin:8px 24px;padding:8px 10px;background:#fff1e9;border-radius:9px;color:#984d37;font-size:11px;overflow-wrap:anywhere}.drive-diagnostic{margin:8px 24px;font-size:11px;color:var(--muted)}.drive-diagnostic summary{cursor:pointer}.drive-diagnostic p{overflow-wrap:anywhere}.drive-diagnostic textarea{display:block;width:100%;margin:8px 0;font-size:10px}body.focus .drive-diagnostic{margin-top:6px}body.focus .drive-reason{margin-top:6px;font-size:10px}
+
+.route-legend{display:flex;flex-wrap:wrap;gap:12px;padding:12px 24px 0;font-size:11px;color:var(--muted)}.goal-form{background:#f5f1e7;padding:16px;border-radius:14px;margin:16px 0}.goal-form label{display:block;font-size:12px;margin-bottom:10px}.goal-form>div{display:flex;gap:10px}.goal-form input{min-width:0;flex:1}.goal-form input,.geo-form input,.geo-form select{border:1px solid #dbe7f2;border-radius:9px;padding:10px;background:white;color:var(--ink);font:inherit;font-size:12px;max-width:100%}.voice-tools{display:flex;flex-wrap:wrap;gap:8px;margin:12px 24px}.assistant-card>.hint{padding:0 24px}.geo-card{grid-column:1/-1}.geo-content{padding:0 24px 22px}.geo-content>strong{font-variant-numeric:tabular-nums;font-size:18px}.geo-content>p{font-size:12px;color:var(--muted);overflow-wrap:anywhere}.geo-form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}.geo-form label{display:flex;flex-direction:column;gap:6px;font-size:11px;color:var(--muted)}.geo-form input,.geo-form select{width:100%}@media(max-width:760px){.goal-form>div{flex-direction:column}.geo-form{grid-template-columns:minmax(0,1fr)}.geo-content{padding:0 18px 18px}.route-legend{padding-left:18px;font-size:10px}}
+
+#aiInput { flex: 1 1 12rem; min-width: 0; }
+#aiForm { margin-block: .6rem; }
+
+/* Geographic navigation */
+#earthTools[hidden],#earthStatus[hidden]{display:none}#earthTools{padding:8px 18px;gap:6px;flex-wrap:wrap}#earthTools a{font-size:10px;color:#526d7e}#earthStatus,.nav-goals,#navStatus{margin:10px 18px}.nav-goals{display:flex;flex-wrap:wrap;gap:8px}#navSettings .geo-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#navSettings input,#navSettings select{max-width:100%;min-width:0}#navSettings .ground-check,#navAnchorForm .button-row{grid-column:1/-1}#navSettings .ground-check input{width:auto}#navSettings .geo-form label{min-width:0}#map.earth-map{touch-action:none}#map.marking{cursor:crosshair}#navStatus{min-height:2.8em}#navAnchorStatus{overflow-wrap:anywhere}
+</style></head>
+<body>
+<div class="shell">
+<header><a class="brand" href="#"><span class="brand-icon">途</span><span>途途 <small>GUIDEPET 1.5.0</small></span></a><div class="connection" id="connection"><i></i><span id="connectionText">等待连接蓝牙</span></div></header>
+<div id="demoBanner" class="banner" hidden>交互演示 · 所有数值均为模拟数据，不会连接或控制真实小车。<button id="demoMotion">演示运动</button></div>
+<main><section class="card ble-card" style="padding:16px;margin-bottom:16px"><div class="button-row"><button id="bleConnect" class="primary">连接小车蓝牙</button><button id="bleDisconnect" class="soft" disabled>断开蓝牙</button></div><p class="hint">iPhone请在支持Web Bluetooth的浏览器（例如Bluefy）打开本HTTPS控制页。无需连接小车Wi-Fi，手机可用蜂窝网络加载地图。连接名称：TuTu-GuidePet-BLE；后台或断连后需手动重连，不会自动续跑。</p></section>
+<section class="hero"><div><div class="eyebrow">SMALL PAWS. NEW ADVENTURES.</div><h1>途途，出发去看看。</h1><p>一点好奇心，一段看得见的旅程。<span id="modeSummary">等待途途上线</span></p></div><div class="pet" aria-hidden="true"><div class="ears"></div><div class="face"><b></b><b></b><span>⌣</span></div><div class="pet-shadow"></div></div></section>
+<div class="workspace">
+<section class="card map-card" aria-label="实时地图">
+<div class="card-head"><div><div class="eyebrow">LIVE SPACE</div><h2>途途的活动空间 <span class="live-dot"></span></h2></div><div class="segmented"><button id="grid" aria-pressed="true">网格</button><button id="room" aria-pressed="false">房间</button><button id="earth" aria-pressed="false">地图</button></div></div>
+<div class="map-wrap"><canvas id="map" aria-label="二维位置、朝向、轨迹与疑似障碍；选择终点后点击，在线地图支持拖动" tabindex="0"></canvas><span id="phoneBadge" class="phone-badge" hidden></span><span class="map-label" id="mapLabel">等待定位数据</span><span class="map-scale" id="scale">120 × 80 cm</span></div>
+<div id="earthTools" class="button-row" hidden><button id="earthIn" class="soft">放大 +</button><button id="earthOut" class="soft">缩小 −</button><button id="earthCenter" class="soft">跟随小车</button><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a></div>
+<p id="earthStatus" class="hint" hidden>地图需要互联网；位置为手机起点与轮式里程推算。</p>
+<div class="button-row nav-goals"><button id="pickGoal" class="primary">触屏选择终点</button><button id="navRun" class="soft" disabled>确认目标并出发</button><button id="navStop" class="soft">停止导航</button><button id="clearObstacles" class="text-btn">清除疑似障碍</button></div><p id="navStatus" class="hint" role="status">可在网格选点；地图选点请先设置起点与车头方向。</p>
+<details class="settings" id="navSettings"><summary>地图起点、方向与车身设置 ↗</summary><p class="hint">把手机放在小车旁获取一次定位，或填写实际起点。车头方向按正北0°、东90°、南180°、西270°填写。室内外均为估算，无自动GPS纠偏；起点和方向只保留在本页，重启或归零后失效。</p>
+<form id="navAnchorForm" class="geo-form"><label>起点纬度<input id="navLat" inputmode="decimal" required></label><label>起点经度<input id="navLon" inputmode="decimal" required></label><label>坐标系<select id="navSystem"><option value="WGS84">WGS84（手机定位）</option><option value="GCJ02">GCJ02（高德）</option></select></label><label>当前车头方向 / °<input id="navBearing" type="number" min="0" max="359.9" step="0.1" required placeholder="请实际对准方向"></label><label class="ground-check"><input id="navTogether" type="checkbox" required>已确认起点对应小车当前位置和车头方向</label><div class="button-row"><button type="button" id="navLocate" class="soft">用手机获取起点</button><button type="submit" class="primary">设置地图起点</button></div></form>
+<p id="navAnchorStatus" class="hint">尚未设置地理起点；浏览器无法定位时可手填。</p>
+<form id="navBodyForm" class="geo-form"><label>车长 / cm<input id="navLength" type="number" value="10" min="5" max="100" step="0.1" required></label><label>车宽 / cm<input id="navWidth" type="number" value="13" min="5" max="100" step="0.1" required></label><label>前方测距器距车中心 / cm<input id="navOffset" type="number" value="5" min="0" max="50" step="0.1" required></label><label>绕障额外余量 / cm<input id="navMargin" type="number" value="5" min="3" max="50" step="0.1" required></label><label>估算到达半径 / cm<input id="navTolerance" type="number" value="10" min="5" max="30" step="1" required></label><button type="submit" class="soft">应用车身设置</button></form><label class="ground-check"><input id="navBodyConfirmed" type="checkbox">已核对车身尺寸、测距器偏移及地面场地；前方传感器看不到侧后方</label><p class="hint">短距实验导航：单目标20cm–5m，保留60秒路线保护和固件里程标定锁。疑似障碍为测距估算区域，约2分钟后过期；允许停车观察与重规划，失联、故障或无路可走时停止。地图底图由OpenStreetMap提供，切到地图后会请求所在区域的在线瓦片。</p></details>
+<div class="route-legend"><span>🟡 计划路线</span><span>🟠 临时绕行</span><span>🔵 实际轨迹（估算）</span><span>🔴 疑似障碍区域</span></div><div class="pose-row"><div><span>X 坐标</span><strong id="posX">—<small> cm</small></strong></div><div><span>Y 坐标</span><strong id="posY">—<small> cm</small></strong></div><div><span>当前朝向</span><strong id="heading">—<small> °</small></strong></div><div><span>轨迹点</span><strong id="points">0</strong></div></div>
+<div class="map-tools"><button id="clear" class="soft">清空轨迹</button><button id="zero" class="soft">坐标归零</button><button id="focusDrive" class="soft mobile-only">同屏驾驶 ↗</button><button id="export" class="text-btn">导出轨迹 ↗</button><button id="exportPrevious" class="text-btn" hidden>导出上次轨迹 ↗</button><span id="poseQuality">相对定位 · 等待数据</span><span id="trackStatus" class="muted">等待轨迹</span></div>
+<details class="settings"><summary>桌面尺寸与手机位置 <span>设置 ↗</span></summary><form id="desk"><label>宽度 / cm<input id="deskW" type="number" min="20" max="1000" step="1" value="120" required></label><label>深度 / cm<input id="deskH" type="number" min="20" max="1000" step="1" value="80" required></label><button class="soft" type="submit">应用尺寸</button></form><p class="hint">桌面中心为原点，+X 向右、+Y 向上。要与真实桌面对齐，请在桌面中心、车头朝 +X 时归零。边框仅供显示。</p><div class="phone-line"><span class="phone-icon">▯</span><div><strong id="phoneDistance">尚未标记手机</strong><p id="phoneHint">标记手机在桌面坐标中的位置，即可显示估算距离。</p></div></div><div class="button-row"><button id="markPhone" class="soft">在地图上标记</button><button id="removePhone" class="text-btn">移除标记</button><button id="phoneGeo" class="text-btn">查看手机系统定位</button></div><p class="hint" id="geoStatus">手机标记不是自动追踪；手机移动后请重新标记。</p></details>
+</section>
+<section class="card control-card" aria-label="触控遥控">
+<div class="card-head"><div><div class="eyebrow">TAKE THE WHEEL</div><h2>轻轻推，慢慢走</h2></div><span class="pill" id="motionState">休息中</span></div>
+<div class="joystick-area"><span class="direction top">前进</span><span class="direction left">左转</span><span class="direction right">右转</span><span class="direction bottom">后退</span><div id="joystick" class="joystick" role="slider" tabindex="0" aria-label="触屏圆盘遥控，上前进，下后退，左右转向；键盘方向键同样可用" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-disabled="true"><div class="joy-ring"></div><div class="cross horizontal"></div><div class="cross vertical"></div><div id="knob" class="knob"><span>✣</span></div></div></div>
+<div class="speed-line"><span>遥控力度</span><strong id="speedValue">100%</strong></div><input id="speed" class="speed" type="range" min="20" max="100" value="100" aria-label="遥控力度百分比"><div class="speed-caps"><span>轻柔</span><span>8V 已测试配置 · 100% = PWM 60</span></div>
+<button id="stop" class="stop-button">■ &nbsp; 立即停止 / 休息</button><p class="hint control-hint" id="controlHint">按住圆盘拖动，松手即停。先等待设备连接。</p>
+<p id="driveReason" class="drive-reason" role="status" hidden></p>
+<p class="hint" id="networkStatus">等待连接状态</p><details class="drive-diagnostic"><summary>查看停车与连接诊断</summary><p id="diagnosticData">等待设备遥测</p><button id="copyDiagnostic" class="soft">复制诊断信息</button><textarea id="diagnosticReport" aria-label="诊断信息，可全选复制" rows="7" readonly hidden></textarea></details>
+<div id="benchPanel" class="bench-panel" hidden><strong>单轮测试模式</strong><p>当前固件保留原供电限制，双轮遥控未开放。每次最多 180 ms，间隔 1 秒。</p><div class="bench-buttons"><button data-pulse="a">左轮前</button><button data-pulse="b">左轮后</button><button data-pulse="c">右轮前</button><button data-pulse="d">右轮后</button></div></div>
+</section>
+<section class="card mission-card">
+<div class="card-head"><div><div class="eyebrow">TUTU'S ADVENTURE LOG</div><h2>途途的自动巡航 <span class="tag">GuidePet · B</span></h2></div><span class="pill">自主避障小车</span></div>
+<div class="mission-content"><p class="mission-intro">姊姊，陪途途去逛逛吧！不设目的地，遇到障碍转个弯，继续向前。</p>
+<div class="health-strip"><span>前方测距 <b id="rangeHealth">等待</b></span><span>运行状态 <b id="pilotState">休息中</b></span><span>保护 <b id="faultState">等待</b></span></div>
+<p class="hint" id="rangeNotice">激光 <3cm 停车；超声 ≤12cm 自动试转，>12cm 连续3帧后前进。</p>
+<label class="ground-check"><input id="groundCheck" type="checkbox">已放在地面开阔处，并保持手机页面在前台</label>
+<p id="cruiseReason" class="notice" role="status" aria-live="polite">点击开始即可巡航，无需单独开启运动许可。</p>
+<div class="button-row"><button id="avoid" class="primary">开始自动巡航</button><button id="endMission" class="soft">停止巡航</button><button id="reinit" class="text-btn">停车并重新检测传感器</button></div>
+<p class="hint">巡航没有固定时长或30cm目标，点停止即可结束。超声≤12cm停车试转，转向后超声>12cm连续3个新帧即恢复前进，不再要求18cm；激光仅<3cm急停，≥3cm不参与提前转向或通路确认。超声≤3cm、断连、测距失效或试转无路仍停车。巡航力度固定为已测试PWM60，滑杆仅控制遥控。没有侧后方和桌边探测。</p>
+<label class="ground-check"><input id="departureSound" type="checkbox" checked>出发提示音：姊姊！我们出发吧！！（手机播放）</label>
+<details id="routeOptions"><summary>可选：指定目的地与路线（不是自动巡航） ↗</summary><div class="course-head"><h3>指定路线挑战</h3><span>计划虚线 / 实际实线与圆点</span></div>
+<form id="goalForm" class="goal-form"><label for="goalInput">想去哪里？以途途当前车头为前方</label><div><input id="goalInput" maxlength="80" value="去你前方30厘米" aria-label="相对目标"><button class="primary" type="submit">预览路线</button></div></form><form id="courseForm"><label>路线点 / cm（每行 X,Y，相对起点及起始朝向）<textarea id="waypoints" rows="4" maxlength="240" spellcheck="false">0,0
+25,0
+25,-20
+50,-20</textarea></label><div class="button-row"><button type="submit" class="soft">以当前位置生成计划</button><button id="runCourse" type="button" class="primary">确认路线并出发</button><button id="clearCourse" type="button" class="text-btn">移除计划</button></div></form>
+<div class="course-progress"><span id="courseState">生成计划后可查看路线；实车执行需要完成里程标定。</span><strong id="courseError">偏差 —</strong></div>
+<p class="hint">航点跟随：前方12cm内提前刹停，试转测距后短距离绕行，再朝原航点前进；3cm内、测距失效或找不到方向时停车。不具备侧后方和桌边检测，请只在有围挡的地面场地监督测试。</p>
+</details>
+<details><summary>航向方向与90°标定 ↗</summary><p class="hint">先停止并休息。把途途水平放在纸张直角边，点开始，用手将整个车身向左（逆时针）转90°，对齐另一条边后保存。不要开电机，也不要转一整圈。30秒内完成；保存到设备，重启仍有效，坐标和轨迹会归零。</p><div class="button-row"><button id="yawBegin" class="soft">开始手动标定</button><button id="yawFinish" class="soft" disabled>已手动左转90°，保存</button></div><p class="hint" id="yawStatus">等待航向数据</p></details>
+<details><summary>轮子与路线距离标定 ↗</summary><p class="hint">轮径已更新为 43 mm。停车时记下原始编码器值，手动让每个输出轮整转一圈，差值填入 Config.h 的 TICKS_PER_REV；确认左右前进计数符号、IMU 逆时针正方向和轮距。用上方手动90°标定修正IMU方向与比例。核对直线实距后再设置 ODOM_CALIBRATED=true。当前不使用未标定的 PID 恒速。</p></details>
+</div></section>
+<section class="card action-card"><div class="card-head"><div><div class="eyebrow">LITTLE ROUTINES</div><h2>给途途一个小任务</h2></div><span id="actionState" class="muted">等待指令</span></div><div class="actions"><button data-action="forward"><span>↑</span><strong>向前一点</strong><small>持续 0.5 秒</small></button><button data-action="back"><span>↓</span><strong>后退一点</strong><small>持续 0.5 秒</small></button><button data-action="left"><span>↶</span><strong>左转 30°</strong><small>按航向反馈</small></button><button data-action="right"><span>↷</span><strong>右转 30°</strong><small>按航向反馈</small></button><button data-action="greet"><span>✦</span><strong>转头打招呼</strong><small>左转后再转回</small></button><button data-action="left90"><span>↶</span><strong>左转 90°</strong><small>直角转弯练习</small></button><button data-action="right90"><span>↷</span><strong>右转 90°</strong><small>直角转弯练习</small></button><button id="cancelAction"><span>×</span><strong>取消任务</strong><small>停止当前任务</small></button></div><p class="hint">任务需要保持页面在前台；转向需有效位姿。无反馈会超时停止，角度精度取决于标定与打滑。</p></section>
+<section class="card assistant-card"><div class="card-head"><div><div class="eyebrow">SAY HELLO</div><h2>和途途聊两句 <span class="tag">本地助手</span></h2></div></div><div id="messages" class="messages" role="log" aria-live="polite"></div><div class="quick-chat"><button data-chat="现在状态">现在状态</button><button data-chat="离手机多远">离我多远</button><button data-chat="左转30度">左转一下</button></div><form id="chat"><input id="chatInput" maxlength="80" autocomplete="off" placeholder="试试：自动巡航 / 停止 / 你好" aria-label="给本地助手的指令"><button type="submit" aria-label="发送">↑</button></form><div class="voice-tools"><button id="voiceToggle" class="soft" aria-pressed="false">可爱语音回复：关</button><button id="voiceTest" class="soft">试听声音</button><button id="voiceInput" class="soft">🎙 说一句</button></div><p class="hint" id="voiceStatus">途途使用偏高、轻快的中文声线，实际音色取决于手机系统。声音从手机播放，不是车载扬声器；出发提示可单独关闭。可用苹果键盘听写输入。</p><p class="hint">本地规则对话，不是云端大模型。目的地只生成预览，需点确认才出发；语音识别可能需要互联网。</p></section>
+<section class="card geo-card" id="aiPanel" hidden>
+  <div class="card-head"><h2>和途途聊聊天 · AI</h2></div>
+  <div class="geo-content">
+    <div id="aiMessages" class="messages" aria-live="polite"></div>
+    <form id="aiForm" class="button-row">
+      <input id="aiInput" aria-label="发给 AI 的文字" placeholder="打字或录音转写" maxlength="1000" required>
+      <button id="aiSend" class="primary" type="submit">发送</button>
+    </form>
+    <div class="button-row"><button id="aiMic" class="soft">开始录音</button><button id="aiPlay" class="soft" disabled>播放上一条回复</button></div>
+    <p id="aiStatus" class="hint" aria-live="polite">录音与聊天内容会提交给配置的 AI 服务，回复由设备朗读。</p>
+  </div>
+</section>
+<section class="card geo-card"><div class="card-head"><div><div class="eyebrow">HERE & NOW</div><h2>此刻 · 手机所在的地方</h2></div></div><div class="geo-content"><strong id="phoneClock"></strong><p id="geoDetails">尚无手机经纬度；与途途桌面坐标相互独立。</p><form id="geoForm" class="geo-form"><label>纬度<input id="geoLat" inputmode="decimal" placeholder="例如 31.2304" required></label><label>经度<input id="geoLon" inputmode="decimal" placeholder="例如 121.4737" required></label><label>坐标系<select id="geoSystem"><option value="WGS84">WGS84（系统定位 / Apple地图）</option><option value="GCJ02">GCJ02（高德坐标）</option></select></label><label>地点名称（自己填写）<input id="geoPlace" maxlength="60" placeholder="例如 家里的客厅"></label><button class="soft" type="submit">应用手填位置</button></form><div class="button-row"><button id="openPhoneMap" class="primary" disabled>在高德地图网页版打开 ↗</button><button id="clearGeo" class="text-btn">清除位置</button></div><p class="hint">系统定位入口在“桌面尺寸与手机位置”。请在当前浏览器中允许定位权限，可从地图取得经纬度后手填。不会自动上传坐标；点打开地图才交给地图服务，可能需要互联网。没有逆地理编码服务，地址不自动猜测。GPS 无法测量30cm距离。</p></div></section><section class="card telemetry-card"><div class="card-head"><div><div class="eyebrow">UNDER THE HOOD</div><h2>每一个变化，都有回声</h2></div><span id="sampleState" class="muted">等待遥测</span></div><div class="sensor-grid"><div><span>左编码器 / 速度</span><strong id="encL">—</strong><small id="velL">— mm/s</small></div><div><span>右编码器 / 速度</span><strong id="encR">—</strong><small id="velR">— mm/s</small></div><div><span>IMU 加速度 · g</span><strong id="acc">—</strong><small>X / Y / Z</small></div><div><span>IMU 角速度 · °/s</span><strong id="gyro">—</strong><small>X / Y / Z</small></div><div><span>激光距离</span><strong id="laser">—</strong><small>mm</small></div><div><span>超声距离</span><strong id="sonar">—</strong><small>mm</small></div></div><p class="hint sensor-foot" id="filterData">等待滤波距离与温度</p></section>
+</div><footer>途途 · 与你共享一小片桌面 <span>相对里程推算 · 不具备桌边防跌落</span></footer>
+</main></div><div id="focusBar" hidden><span><span id="focusLabel">同屏驾驶</span> · <b id="focusPose">等待定位</b></span><button id="exitFocus">退出 ✕</button></div><div id="toast" role="status" hidden></div>
+<script>/* Local, bounded waypoint follower. No network or hardware access; also tested in Node. */
+(function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.TuTuNav=api;})(typeof globalThis!=='undefined'?globalThis:this,function(){
+'use strict';
+const wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
+const cmNumber=s=>{if(/^\d+(?:\.\d+)?$/.test(s))return Number(s);const digits={'零':0,'一':1,'二':2,'两':2,'三':3,'四':4,'五':5,'六':6,'七':7,'八':8,'九':9};if(s==='十')return 10;if(/^[一二两三四五六七八九]?十[一二三四五六七八九]?$/.test(s)){const [a,b]=s.split('十');return (a?digits[a]:1)*10+(b?digits[b]:0);}return digits[s]??NaN;};
+function parseGoal(text){
+ const re=/(左前方|右前方|前方|前面|向前|前进|后方|后面|向后|后退|左方|左边|右方|右边)\s*([零一二两三四五六七八九十\d.]+)\s*(厘米|公分|cm|米|m)(?:处)?/gi;
+ const hits=[...text.matchAll(re)];if(!hits.length)return null;
+ // Never silently execute a partial or compound instruction as a different destination.
+ if(hits.length!==1||/然后|再去|接着|之后|不要|别去|不去|取消/.test(text))return {error:'一次请只指定一个目标，例如“去你前方30厘米”，且不会自动出发。'};
+ const h=hits[0],n=cmNumber(h[2])*(/^(米|m)$/i.test(h[3])?100:1);
+ if(!Number.isFinite(n)||n<2||n>200)return {error:'目标距离限定2–200厘米；请用数字或一到九十九的中文数词。'};
+ const dir=h[1],angle=/左前/.test(dir)?Math.PI/4:/右前/.test(dir)?-Math.PI/4:/左/.test(dir)?Math.PI/2:/右/.test(dir)?-Math.PI/2:/后/.test(dir)?Math.PI:0;
+ return {cm:n,x:n*Math.cos(angle),y:n*Math.sin(angle),label:`${dir}${n}厘米`};
+}
+function readings(m){return [m.sonar,m.filteredUS,m.laser,m.filteredTof].filter(v=>Number.isFinite(v)&&v>0);}
+class Follower{
+ constructor(plan,t){this.plan=plan.map(p=>({...p}));this.index=1;this.began=this.phaseAt=this.leg=t;this.phase='FOLLOW';this.detours=0;this.detour=null;this.detourPath=[];this.clearFrames=0;this.lastSeq=null;this.turn=null;this.lastYaw=null;this.maxError=0;}
+ enter(phase,t){this.phase=phase;this.phaseAt=t;this.turn=null;}
+ result(l=0,r=0,text=''){return {l,r,text,phase:this.phase,detour:this.detourPath};}
+ fail(code){this.phase='ERROR';return {...this.result(),error:code};}
+ spin(target,m,t,power){const err=wrap(target-m.yaw);
+  if(!this.turn)this.turn={at:t,angle:0};this.turn.angle+=Math.abs(this.delta||0);
+  if(t-this.turn.at>3500)return this.fail('TURN_TIMEOUT');
+  if(t-this.turn.at>=1200&&this.turn.angle<Math.PI/60)return this.fail('TURN_NO_YAW');
+  const k=power*Math.sign(err)*(Math.abs(err)<Math.PI/15?.85:1);
+  return this.result(-k,k,'转向并查看前方');
+ }
+ tick(m,t,speed=100){
+  if(this.phase==='ERROR'||this.phase==='DONE')return this.result();
+  if(!m.pose||![m.x,m.y,m.yaw].every(Number.isFinite))return this.fail('POSE_LOST');
+  if(m.autoReady!==1||!Number.isFinite(m.usAge)||!Number.isFinite(m.tofAge)||m.usAge<0||m.tofAge<0||m.usAge>=450||m.tofAge>=350)return this.fail('RANGE_LOST');
+  if(t-this.began>=60000||t-this.leg>=20000)return this.fail('ROUTE_SESSION_END');
+  this.delta=this.lastYaw===null?0:wrap(m.yaw-this.lastYaw);this.lastYaw=m.yaw;
+  if(Math.abs(this.delta)>Math.PI/3)return this.fail('TURN_JUMP');
+  // Same split policy as firmware: sonar early avoidance, laser emergency only.
+  const sonar=[m.sonar,m.filteredUS].filter(v=>Number.isFinite(v)&&v>0),sonarNear=sonar.length?Math.min(...sonar):0;
+  const laser=[m.laser,m.filteredTof].filter(v=>Number.isFinite(v)&&v>0);
+  if(sonarNear<=30||laser.some(v=>v<30))return this.fail('TOO_CLOSE');
+  const power=Math.max(0,Math.min(100,Number.isFinite(speed)?speed:0)),goal=this.detour||this.plan[this.index];
+  if(!goal)return this.fail('BAD_PLAN');
+  const dist=Math.hypot(goal.x-m.x,goal.y-m.y);
+  if(this.phase==='BRAKE'){
+   if(t-this.phaseAt<300)return this.result(0,0,'遇障刹停 · 准备试转');
+   this.enter('SCAN',t);this.scanBase=m.yaw;this.scanIndex=0;this.clearFrames=0;this.lastSeq=null;return this.result(0,0,'试探左侧方向');
+  }
+  if(this.phase==='SCAN'||this.phase==='CHECK'){
+   const offsets=[Math.PI/4,Math.PI/2,-Math.PI/4,-Math.PI/2],target=wrap(this.scanBase+offsets[this.scanIndex]);
+   if(this.phase==='SCAN'){
+    if(Math.abs(wrap(target-m.yaw))>.08)return this.spin(target,m,t,power);
+    this.enter('CHECK',t);this.clearFrames=0;this.lastSeq=m.rangeSeq;return this.result(0,0,'停车测量试转方向');
+   }
+   if(t-this.phaseAt<250)return this.result(0,0,'等待方向测距稳定');
+   if(m.rangeSeq!==this.lastSeq){this.lastSeq=m.rangeSeq;this.clearFrames=sonarNear>120?this.clearFrames+1:0;}
+   if(this.clearFrames>=3){
+    this.detour={x:m.x+150*Math.cos(m.yaw),y:m.y+150*Math.sin(m.yaw)};
+    this.detourPath=[{x:m.x,y:m.y},{...this.detour},{...this.plan[this.index]}];
+    this.enter('FOLLOW',t);this.leg=t;return this.result(0,0,'方向暂时畅通 · 生成15cm临时绕行');
+   }
+   if(t-this.phaseAt>=1300){if(++this.scanIndex>=offsets.length)return this.fail('PATH_BLOCKED');this.enter('SCAN',t);return this.result(0,0,'换方向测距');}
+   return this.result(0,0,'确认连续3个新测距帧');
+  }
+  if(dist<=10){
+   if(this.detour){this.detour=null;this.enter('FOLLOW',t);this.leg=t;return this.result(0,0,'绕行点到达 · 返回原航点');}
+   if(++this.index>=this.plan.length){this.phase='DONE';return {...this.result(),done:true};}
+   this.leg=t;this.turn=null;return this.result(0,0,'切换下一航点');
+  }
+  const err=wrap(Math.atan2(goal.y-m.y,goal.x-m.x)-m.yaw);
+  if(Math.abs(err)>.10)return this.spin(Math.atan2(goal.y-m.y,goal.x-m.x),m,t,power);
+  this.turn=null;
+  if(sonarNear<=120||m.routeBlocked){if(++this.detours>3)return this.fail('PATH_BLOCKED');this.detour=null;this.enter('BRAKE',t);return this.result(0,0,'前方12cm内障碍 · 停车绕行');}
+  const correction=err*100,base=power*(dist<50?.85:1),scale=power/Math.max(power,Math.abs(base-correction),Math.abs(base+correction));
+  return this.result((base-correction)*scale,(base+correction)*scale,`${this.detour?'临时绕行':'前往航点'} ${this.index+1}/${this.plan.length} · 剩余 ${(dist/10).toFixed(1)}cm`);
+ }
+}
+return {Follower,parseGoal,readings};
+});
+
+/* Geographic anchoring and bounded local planning. Pure functions, millimetres internally. */
+(function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.TuTuGeo=api;})(typeof globalThis!=='undefined'?globalThis:this,function(){
+'use strict';
+const R=6378137,rad=Math.PI/180,wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
+const finitePose=p=>p&&[p.x,p.y,p.yaw].every(Number.isFinite);
+function wgsToGcj(lat,lon){
+ if(lon<72.004||lon>137.8347||lat<.8293||lat>55.8271)return {lat,lon};
+ const x=lon-105,y=lat-35;
+ let a=-100+2*x+3*y+.2*y*y+.1*x*y+.2*Math.sqrt(Math.abs(x));
+ let b=300+x+2*y+.1*x*x+.1*x*y+.1*Math.sqrt(Math.abs(x));
+ a+=(20*Math.sin(6*x*Math.PI)+20*Math.sin(2*x*Math.PI))*2/3;
+ a+=(20*Math.sin(y*Math.PI)+40*Math.sin(y/3*Math.PI))*2/3;
+ a+=(160*Math.sin(y/12*Math.PI)+320*Math.sin(y*Math.PI/30))*2/3;
+ b+=(20*Math.sin(6*x*Math.PI)+20*Math.sin(2*x*Math.PI))*2/3;
+ b+=(20*Math.sin(x*Math.PI)+40*Math.sin(x/3*Math.PI))*2/3;
+ b+=(150*Math.sin(x/12*Math.PI)+300*Math.sin(x/30*Math.PI))*2/3;
+ const s=Math.sin(lat*rad),magic=1-.006693421622965943*s*s,sqrt=Math.sqrt(magic);
+ return {lat:lat+a*180/((6378245*(1-.006693421622965943))/(magic*sqrt)*Math.PI),lon:lon+b*180/(6378245/sqrt*Math.cos(lat*rad)*Math.PI)};
+}
+function toWgs(lat,lon,system='WGS84'){
+ if(![lat,lon].every(Number.isFinite)||Math.abs(lat)>85||Math.abs(lon)>180)throw Error('INVALID_GEO');
+ if(system==='WGS84')return {lat,lon};
+ if(system!=='GCJ02')throw Error('INVALID_GEO');
+ let p={lat,lon};for(let i=0;i<6;i++){const g=wgsToGcj(p.lat,p.lon);p.lat+=lat-g.lat;p.lon+=lon-g.lon;}return p;
+}
+class Frame{
+ constructor(fix,pose,bearing,identity){
+  if(!finitePose(pose)||!Number.isFinite(bearing)||bearing<0||bearing>=360)throw Error('INVALID_ANCHOR');
+  const p=toWgs(fix.lat,fix.lon,fix.system);Object.assign(this,p);
+  this.origin={x:pose.x,y:pose.y};this.angle=(90-bearing)*rad-pose.yaw;this.identity=identity;
+  this.accuracy=Number.isFinite(fix.accuracy)&&fix.accuracy>0?fix.accuracy:null;this.at=Date.now();
+ }
+ toGeo(p){const dx=(p.x-this.origin.x)/1000,dy=(p.y-this.origin.y)/1000,c=Math.cos(this.angle),s=Math.sin(this.angle),east=dx*c-dy*s,north=dx*s+dy*c;return {lat:this.lat+north/R/rad,lon:this.lon+east/(R*Math.cos(this.lat*rad))/rad};}
+ toLocal(p){const east=(p.lon-this.lon)*rad*R*Math.cos(this.lat*rad),north=(p.lat-this.lat)*rad*R,c=Math.cos(this.angle),s=Math.sin(this.angle);return {x:this.origin.x+1000*(east*c+north*s),y:this.origin.y+1000*(-east*s+north*c)};}
+ heading(yaw){return wrap(yaw+this.angle);}
+}
+function segmentDistance(p,a,b){const dx=b.x-a.x,dy=b.y-a.y,t=Math.max(0,Math.min(1,((p.x-a.x)*dx+(p.y-a.y)*dy)/(dx*dx+dy*dy||1)));return Math.hypot(p.x-a.x-t*dx,p.y-a.y-t*dy);}
+class Obstacles{
+ constructor(){this.points=[];this.sequence=null;this.revision=0;}
+ clear(){this.points=[];this.sequence=null;this.revision++;}
+ expire(t){const n=this.points.length;this.points=this.points.filter(p=>t>=p.at&&t-p.at<120000);if(n!==this.points.length)this.revision++;}
+ observe(m,t,offset=0){
+  this.expire(t);
+  if(!finitePose(m)||!m.pose||!Number.isFinite(m.rangeSeq)||this.sequence===m.rangeSeq)return;
+  this.sequence=m.rangeSeq;
+  // Only use close, fresh returns. Sonar direction is uncertain, not a surveyed wall.
+  const sonar=m.usAge>=0&&m.usAge<450?Math.min(...[m.sonar,m.filteredUS].filter(v=>Number.isFinite(v)&&v>0)):Infinity;
+  const laser=m.tofAge>=0&&m.tofAge<350?Math.min(...[m.laser,m.filteredTof].filter(v=>Number.isFinite(v)&&v>0)):Infinity;
+  for(const [distance,kind] of [[sonar,'sonar'],[laser,'laser']]){
+   if(!Number.isFinite(distance)||distance>1200)continue;
+   const p={x:m.x+(distance+offset)*Math.cos(m.yaw),y:m.y+(distance+offset)*Math.sin(m.yaw),r:kind==='sonar'?Math.max(35,distance*.25):25,kind,at:t,hits:1};
+   const old=this.points.find(q=>q.kind===kind&&Math.hypot(q.x-p.x,q.y-p.y)<60);
+   if(old){old.at=t;old.hits++;old.r=Math.max(old.r,p.r);}else{this.points.push(p);if(this.points.length>240)this.points.shift();this.revision++;}
+  }
+ }
+}
+function lineFree(a,b,obstacles,radius){return obstacles.every(p=>segmentDistance(p,a,b)>radius+p.r);}
+function plan(start,goal,obstacles,radius){
+ if(![start.x,start.y,goal.x,goal.y,radius].every(Number.isFinite)||radius<=0)return null;
+ if(Math.hypot(goal.x-start.x,goal.y-start.y)>5000)return null;
+ if(lineFree(start,goal,obstacles,radius))return [{x:start.x,y:start.y},{x:goal.x,y:goal.y}];
+ if(!lineFree(start,start,obstacles,radius)||!lineFree(goal,goal,obstacles,radius))return null;
+ const cell=100,pad=1500,minX=Math.floor((Math.min(start.x,goal.x)-pad)/cell)*cell,minY=Math.floor((Math.min(start.y,goal.y)-pad)/cell)*cell;
+ const w=Math.ceil((Math.max(start.x,goal.x)+pad-minX)/cell)+1,h=Math.ceil((Math.max(start.y,goal.y)+pad-minY)/cell)+1;
+ const pos=id=>({x:minX+(id%w)*cell,y:minY+Math.floor(id/w)*cell}),id=p=>Math.round((p.y-minY)/cell)*w+Math.round((p.x-minX)/cell);
+ const first=id(start),last=id(goal),cost=new Float64Array(w*h).fill(Infinity),parent=new Int32Array(w*h).fill(-1),closed=new Uint8Array(w*h),heap=[];
+ function push(item){let i=heap.length;heap.push(item);while(i){const p=(i-1)>>1;if(heap[p].f<=item.f)break;heap[i]=heap[p];i=p;}heap[i]=item;}
+ function pop(){const top=heap[0],tail=heap.pop();if(heap.length){let i=0;while(i*2+1<heap.length){let j=i*2+1;if(j+1<heap.length&&heap[j+1].f<heap[j].f)j++;if(heap[j].f>=tail.f)break;heap[i]=heap[j];i=j;}heap[i]=tail;}return top;}
+ const startCell=pos(first),goalCell=pos(last);
+ if(!lineFree(start,startCell,obstacles,radius)||!lineFree(goalCell,goal,obstacles,radius))return null;
+ cost[first]=0;push({id:first,f:0});let visits=0;
+ while(heap.length&&visits++<5000){
+  const cur=pop().id;if(closed[cur])continue;closed[cur]=1;
+  if(cur===last){let path=[goal];for(let k=cur;k!==-1;k=parent[k])path.push(pos(k));path.push(start);path.reverse();const smooth=[path[0]];let a=0;while(a<path.length-1){let b=path.length-1;while(b>a+1&&!lineFree(path[a],path[b],obstacles,radius))b--;smooth.push(path[b]);a=b;}return smooth;}
+  const a=pos(cur),cx=cur%w,cy=Math.floor(cur/w);
+  for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){
+   if(!dx&&!dy||cx+dx<0||cx+dx>=w||cy+dy<0||cy+dy>=h)continue;
+   const next=(cy+dy)*w+cx+dx;if(closed[next])continue;const b=pos(next);
+   if(!lineFree(a,b,obstacles,radius))continue;
+   const g=cost[cur]+Math.hypot(dx,dy)*cell;if(g>=cost[next])continue;
+   cost[next]=g;parent[next]=cur;push({id:next,f:g+Math.hypot(b.x-goalCell.x,b.y-goalCell.y)});
+  }
+ }
+ return null;
+}
+class MappedFollower{
+ constructor(points,t,obstacles,options){
+  this.goal={...points.at(-1)};this.began=t;this.obstacles=obstacles;this.radius=options.radius;this.offset=options.offset;
+  this.tolerance=options.tolerance;this.clearance=Math.max(120,this.radius+40-this.offset);
+  this.path=[];this.index=1;this.phase='BRAKE';this.phaseAt=t;this.turn=null;this.lastYaw=null;this.lastSeq=null;this.clearFrames=0;this.scans=0;
+ }
+ result(l=0,r=0,text=''){return {l,r,text,phase:this.phase,detour:this.path};}
+ fail(error){this.phase='ERROR';return {...this.result(),error};}
+ tick(m,t,speed=100){
+  if(this.phase==='ERROR'||this.phase==='DONE')return this.result();
+  if(!m.pose||!finitePose(m))return this.fail('POSE_LOST');
+  if(m.autoReady!==1||![m.usAge,m.tofAge].every(Number.isFinite)||m.usAge<0||m.tofAge<0||m.usAge>=450||m.tofAge>=350)return this.fail('RANGE_LOST');
+  if(t-this.began>=60000)return this.fail('ROUTE_SESSION_END');
+  const sonar=Math.min(...[m.sonar,m.filteredUS].filter(v=>Number.isFinite(v)&&v>0)),laser=Math.min(...[m.laser,m.filteredTof].filter(v=>Number.isFinite(v)&&v>0));
+  if(!Number.isFinite(sonar))return this.fail('RANGE_LOST');
+  if(sonar<=30||laser<30)return this.fail('TOO_CLOSE');
+  const delta=this.lastYaw===null?0:wrap(m.yaw-this.lastYaw);this.lastYaw=m.yaw;
+  if(Math.abs(delta)>Math.PI/3)return this.fail('TURN_JUMP');
+  if(Math.hypot(m.x-this.goal.x,m.y-this.goal.y)<=this.tolerance){this.phase='DONE';return {...this.result(),done:true};}
+  const power=Math.max(0,Math.min(100,Number.isFinite(speed)?speed:0));
+  const rotate=target=>{
+   const err=wrap(target-m.yaw);if(Math.abs(err)<=.09){this.turn=null;return null;}
+   if(!this.turn)this.turn={at:t,angle:0};this.turn.angle+=Math.abs(delta);
+   if(t-this.turn.at>=3500)return this.fail('TURN_TIMEOUT');
+   if(t-this.turn.at>=1200&&this.turn.angle<Math.PI/60)return this.fail('TURN_NO_YAW');
+   this.clearFrames=0;const k=power*Math.sign(err)*(Math.abs(err)<.21?.85:1);return this.result(-k,k,'沿局部路线转向 · 前方测距中');
+  };
+  if(this.phase==='BRAKE'){
+   if(t-this.phaseAt<300)return this.result(0,0,'遇障或新目标 · 停车更新局部路线');
+   const path=plan(m,this.goal,this.obstacles.points,this.radius);
+   if(path){this.path=path;this.index=1;this.phase='FOLLOW';this.scans=0;this.turn=null;this.clearFrames=0;this.lastSeq=m.rangeSeq;}
+   else{if(this.scans>=4)return this.fail('PATH_BLOCKED');if(!this.scans)this.scanBase=m.yaw;this.scanTarget=wrap(this.scanBase+[Math.PI/4,Math.PI/2,-Math.PI/4,-Math.PI/2][this.scans++]);this.phase='SCAN';this.turn=null;}
+   return this.result(0,0,path?'已生成绕行路线 · 核对前方净空':'暂未找到路径 · 转向观察');
+  }
+  if(this.phase==='SCAN'){
+   const out=rotate(this.scanTarget);if(out)return out;
+   this.phase='BRAKE';this.phaseAt=t;return this.result(0,0,'停车采集新方向测距');
+  }
+  while(this.index<this.path.length-1&&Math.hypot(m.x-this.path[this.index].x,m.y-this.path[this.index].y)<60)this.index++;
+  const goal=this.path[this.index];if(!goal)return this.fail('BAD_PLAN');
+  if(!lineFree(m,goal,this.obstacles.points,this.radius)){this.phase='BRAKE';this.phaseAt=t;this.turn=null;return this.result(0,0,'发现新的疑似障碍 · 重新规划');}
+  const err=wrap(Math.atan2(goal.y-m.y,goal.x-m.x)-m.yaw),out=rotate(Math.atan2(goal.y-m.y,goal.x-m.x));if(out)return out;
+  if(sonar<=this.clearance||m.routeBlocked){this.phase='BRAKE';this.phaseAt=t;return this.result(0,0,'前方净空不足 · 停车重新规划');}
+  if(m.rangeSeq!==this.lastSeq){this.lastSeq=m.rangeSeq;this.clearFrames++;}
+  if(this.clearFrames<3)return this.result(0,0,'等待连续3个新测距帧确认通路');
+  const dist=Math.hypot(goal.x-m.x,goal.y-m.y),base=power*(dist<200?.75:1),correction=err*100,scale=power/Math.max(power,Math.abs(base-correction),Math.abs(base+correction),1);
+  return this.result((base-correction)*scale,(base+correction)*scale,`前往终点 · 剩余 ${(Math.hypot(m.x-this.goal.x,m.y-this.goal.y)/1000).toFixed(2)}m（估算）`);
+ }
+}
+return {Frame,Obstacles,MappedFollower,toWgs,wgsToGcj,plan,lineFree,segmentDistance,wrap};
+});
+
+/* BLE NUS transport: one bounded write in flight; motion is never replayed. */
+(function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.TuTuBle=api;})(typeof globalThis!=='undefined'?globalThis:this,function(){
+'use strict';
+const SERVICE='6e400001-b5a3-f393-e0a9-e50e24dcca9e',RX='6e400002-b5a3-f393-e0a9-e50e24dcca9e',TX='6e400003-b5a3-f393-e0a9-e50e24dcca9e';
+class Assembler{
+ constructor(){this.reset();}
+ reset(){this.sequence=null;this.index=0;this.parts=[];this.length=0;this.at=0;}
+ push(view,t){
+  const b=new Uint8Array(view.buffer,view.byteOffset,view.byteLength);
+  if(b.length<6||b[0]!==0x54){this.reset();return null;}
+  const sequence=b[1]|b[2]<<8,index=b[3],count=b[4];
+  if(!count||count>137||index>=count){this.reset();return null;}
+  if(index===0){this.reset();this.sequence=sequence;this.count=count;this.at=t;}
+  if(sequence!==this.sequence||index!==this.index||count!==this.count||t-this.at>400){this.reset();return null;}
+  this.length+=b.length-5;if(this.length>2048){this.reset();return null;}
+  this.parts.push(b.slice(5));this.index++;
+  if(this.index!==count)return null;
+  const bytes=new Uint8Array(this.length);let offset=0;for(const part of this.parts){bytes.set(part,offset);offset+=part.length;}
+  this.reset();try{return JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));}catch{return null;}
+ }
+}
+class Socket{
+ constructor(device,rx,tx){
+  this.device=device;this.rx=rx;this.tx=tx;this.readyState=1;this.bufferedAmount=0;this.queue=[];this.writing=false;this.epoch=0;this.assembler=new Assembler();
+  this.receive=e=>{if(this.readyState!==1)return;const m=this.assembler.push(e.target.value,performance.now());if(m)this.onmessage?.({data:JSON.stringify(m)});};
+  this.disconnected=()=>this.close();device.addEventListener('gattserverdisconnected',this.disconnected);tx.addEventListener('characteristicvaluechanged',this.receive);
+ }
+ send(text){
+  if(this.readyState!==1)throw Error('BLE_DISCONNECTED');
+  if(typeof text!=='string'||text.length>16||!text.length)throw Error('BAD_COMMAND');
+  if(text==='D'||text==='S'){this.queue=[];this.epoch++;}
+  else if(text[0]==='V')this.queue=this.queue.filter(item=>item.text[0]!=='V'&&item.text!=='H');
+  else if(text==='H')this.queue=this.queue.filter(item=>item.text!=='H');
+  if(this.queue.length>=4){this.close();throw Error('BLE_BACKPRESSURE');}
+  this.queue.push({text,at:performance.now(),epoch:this.epoch});this.bufferedAmount=this.queue.reduce((n,item)=>n+item.text.length,0);this.flush();
+ }
+ async flush(){
+  if(this.writing||this.readyState!==1)return;this.writing=true;
+  try{while(this.readyState===1&&this.queue.length){
+   const item=this.queue.shift();this.bufferedAmount=this.queue.reduce((n,q)=>n+q.text.length,0);
+   if(item.epoch!==this.epoch)continue;
+   if(performance.now()-item.at>200){this.close();return;}
+   const bytes=new TextEncoder().encode(item.text);let timer;
+   const write=this.rx.writeValueWithResponse||this.rx.writeValue;if(typeof write!=='function')throw Error('BLE_UNSUPPORTED');
+   try{await Promise.race([write.call(this.rx,bytes),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('BLE_WRITE_TIMEOUT')),200);})]);}
+   finally{clearTimeout(timer);}
+  }}catch{this.close();}finally{this.writing=false;}
+ }
+ close(){
+  if(this.readyState===3)return;this.readyState=3;this.epoch++;this.queue=[];this.bufferedAmount=0;this.assembler.reset();
+  this.tx.removeEventListener('characteristicvaluechanged',this.receive);this.device.removeEventListener('gattserverdisconnected',this.disconnected);
+  if(this.device.gatt.connected)this.device.gatt.disconnect();this.onclose?.();
+ }
+}
+async function choose(bluetooth){
+ if(!bluetooth?.requestDevice)throw Error('BLE_UNSUPPORTED');
+ const device=await bluetooth.requestDevice({filters:[{services:[SERVICE]}]});
+ try{const server=await device.gatt.connect(),service=await server.getPrimaryService(SERVICE),rx=await service.getCharacteristic(RX),tx=await service.getCharacteristic(TX);
+  const socket=new Socket(device,rx,tx);await tx.startNotifications();if(socket.readyState!==1||!device.gatt.connected)throw Error('BLE_DISCONNECTED');return socket;
+ }catch(error){if(device.gatt.connected)device.gatt.disconnect();throw error;}
+}
+return {SERVICE,RX,TX,Assembler,Socket,choose};
+});
+
+'use strict';
+(() => {
+const $ = id => document.getElementById(id);
+const demo = new URLSearchParams(location.search).get('demo') === '1';
+const state = {m:null, at:0, id:0, ws:null, requested:false, pending:0, lastBoot:null, lastZero:null, epoch:null, trail:[], gap:true, anchor:null, marking:false, view:'grid', w:120, h:80, joy:null, routine:null, plan:[], course:null, detour:[], speed:100, toast:0, issue:null, cruisePending:0, cruiseSound:false, intent:null, pulseHeld:false};
+const spatial={frame:null,obstacles:new TuTuGeo.Obstacles(),pick:false,mapped:false,zoom:21,tiles:new Map(),tileError:false,center:null,screen:null,fix:null,travel:0,lastPose:null,liveTrail:[],lastLiveAt:0,bodyDirty:false,body:{length:100,width:130,offset:50,margin:50,tolerance:100,radius:Math.hypot(100,130)/2+50}};
+let voiceEnabled=false,recognizer=null,geoFix=null;
+let reconnectDelay=750, socketStarted=0, socketSample=0;
+const transportStats={txCommands:0,lastCommandAt:0,maxPumpGap:0,sendFailures:0};
+let lastPumpAt=0,lastHeartbeatAt=0,renderTimer=0;
+let transform=null, retry=0, demoL=0, demoR=0, sim=null, autoStart=0;
+const now = () => performance.now();
+const CONTROL_FRESH_MS=600, SOCKET_SILENCE_MS=1800, FIRST_SAMPLE_MS=3500;
+const fresh = () => !!state.m && state.at>0 && now()-state.at < CONTROL_FRESH_MS;
+const hasControlIntent = () => !!(state.requested||state.pending||state.joy||state.routine||state.course);
+let bleChoosing=false,bleAttempt=0;
+function linkStatus(){
+ if(demo)return '演示模式';
+ if(fresh())return '蓝牙已连接 · 实时';
+ if(state.ws?.readyState===1)return socketSample?'已连接 · 遥测延迟':'已连接 · 等待遥测';
+ return bleChoosing?'正在连接蓝牙':'蓝牙未连接 · 点连接按钮';
+}
+const owned = () => fresh() && state.requested && state.m.armed && state.m.owner===state.id;
+const canDrive = () => owned() && !!state.m.drive && !!state.m.dual && state.m.healthy!==0 && !document.hidden;
+// Availability for an explicit user gesture is distinct from the active control lease.
+const canRequest = (dual=true) => fresh() && (demo||state.m?.bleMtu>=100) && !!state.id && !!state.m.drive && (!dual||!!state.m.dual) && !document.hidden && state.m.yawCal!==1 && (!state.m.armed || state.m.owner===state.id);
+const poseOK = () => fresh() && !!state.m.pose;
+const wrap = a => Math.atan2(Math.sin(a),Math.cos(a));
+const clamp = (v,a,b) => Math.max(a,Math.min(b,v));
+function toast(text){$('toast').textContent=text;$('toast').hidden=false;clearTimeout(state.toast);state.toast=setTimeout(()=>$('toast').hidden=true,3500);}
+const reasons={BLE_MTU:'蓝牙协商包长不足，拒绝启动；请断开后重新连接',BLE_UNSUPPORTED:'请在支持Web Bluetooth的浏览器中打开，例如iPhone上的Bluefy；Safari不可用',
+ CRUISE_TIMEOUT:'小车未确认巡航启动，已请求停车',OK:'正常',NOT_ARMED:'控制握手尚未完成，请重新点按控制',USER_STOP:'已主动停止',PERMIT_REVOKED:'设备已撤销许可，请查看下方诊断',
+ HEARTBEAT_TIMEOUT:'控制心跳超时，设备已停车',COMMAND_TIMEOUT:'摇杆指令超时，设备已停车',ROUTE_NEEDS_CAL:'路线执行需要先完成里程标定',ROUTE_SESSION_END:'路线达到时间上限，已停车',POSE_LOST:'位姿无效，已停止路线',ROUTE_NOT_READY:'设备未确认路线模式，请检查固件版本与诊断',RUN_LIMIT:'达到固件配置的运行时限',DISCONNECTED:'控制页面连接断开',
+ TELEMETRY_STALE:'实时数据中断超过600ms，页面已停车',PAGE_BACKGROUND:'页面失焦、锁屏或进入后台，已停车',ARM_TIMEOUT:'控制连接未在1.2秒内确认',
+ DRIVE_NOT_READY:'电机控制服务未就绪',REINITIALIZING:'传感器正在重新初始化，请保持静止',ZEROING:'坐标正在归零，请稍候重新点击开始或遥控',
+ OTHER_OWNER:'另一页面正在控制，请关闭重复页面',IMU_LOST:'IMU通信异常或数据超过500ms未更新',OLED_LOST:'OLED通信异常或数据超过900ms未更新',
+ US_WAITING:'超声尚未返回测量',US_INVALID:'超声没有有效回波，请检查测距方向和实时读数',US_STALE:'超声数据超过450ms未更新',
+ TOF_NO_ACK:'激光地址0x29无响应',TOF_PAGE_BUS:'激光恢复寄存器页失败',TOF_ID_BUS:'读取激光型号通信失败',TOF_MODEL:'激光型号不符合VL53L0X',TOF_STOP_BUS:'激光停止测量通信失败',TOF_INIT_FAILED:'激光初始化或参考校准失败',TOF_BUDGET:'激光测量时间配置失败',TOF_START_BUS:'激光启动连续测量通信失败',
+ TOF_WAITING:'激光测距尚未返回测量',TOF_BUS:'激光测距I²C通信失败',TOF_STALE:'激光数据超过350ms未更新',
+ YAW_CALIBRATING:'正在手动标定朝向，电机保持关闭',CAL_NEEDS_REST:'请先停止并休息，再开始标定',CAL_NOT_STARTED:'标定已取消或超时，请重新开始',TOF_RECOVERING:'正在停车恢复激光，请稍候重新点击开始或遥控',TURN_LIMIT:'达到固件配置的转向时限，已停车',TURN_TIMEOUT:'转向达到2.5秒上限，本次动作停止；许可保留，请检查力度和航向标定',TURN_NO_YAW:'航向反馈变化不足，本次转向已停止；许可保留，可用摇杆手动控制',TURN_JUMP:'航向出现跳变，已停车，请检查IMU',TURN_OVERSHOOT:'航向超调超过20°，已停车，请降低力度并标定',
+ TOO_CLOSE:'障碍物距前方传感器不超过3cm，已停车',FRONT_BLOCKED:'前方不超过3cm，前进被保护停止',
+ STALL_ENCODER:'驱动后约900ms编码器无变化，请检查左右计数',HARDWARE:'IMU或OLED健康检查未通过',RANGE_LOST:'前方测距无效或过期',
+ SESSION_END:'已达到固件配置的巡航时限（旧固件可能为60秒）',PATH_BLOCKED:'尝试转向后前方仍受阻',SINGLE_MODE:'当前为单轮测试模式',
+ PULSE_COOLDOWN:'单轮脉冲执行中或尚在冷却',AUTO_ACTIVE:'自动巡航已经运行',BAD_COMMAND:'收到不支持的控制指令'
+};
+function reasonText(code){return reasons[code]||code||'等待诊断';}
+function setIssue(code){state.issue={code,text:reasonText(code)};updateDiagnostic();}
+function updateDiagnostic(){
+ const issue=state.issue;$('driveReason').hidden=!issue;$('driveReason').textContent=issue?`${issue.text}（${issue.code}）`:'';
+ const m=state.m;if(!m){$('diagnosticData').textContent='等待设备遥测';return;}
+ const age=v=>Number.isFinite(v)&&v>=0?`${v}ms`:'未更新';
+ $('diagnosticData').textContent=`最后停车：${reasonText(m.stop||m.fault)}；超声 ${m.sonar>0?m.sonar+'mm':'无回波'} / ${age(m.usAge)}；激光 ${m.laser>0?m.laser+'mm':'无有效量程'} / ${age(m.tofAge)}；激光启动 ${reasonText(m.tofInit)} / 型号 ${m.tofModel??'—'} / 中断 ${m.tofIRQ??'—'} / 通信码 ${m.tofI2C??'—'} / 完成帧 ${m.tofFrames??'—'} / 通信错误累计 ${m.tofBusErrors??'—'}；IMU ${m.imu?'在线':'异常'} / ${age(m.imuAge)}；OLED ${m.oled===undefined?'未知':m.oled?'在线':'异常'} / ${age(m.oledAge)}；编码器 L ${m.l} / R ${m.r}`;
+ if(m.rxCommands!==undefined)$('diagnosticData').textContent+=`；网页发轮速 ${transportStats.txCommands} / 车端收到 ${m.rxCommands}；车端指令年龄 ${age(m.commandAge)} / 运动中最大间隔 ${age(m.maxCommandGap)}；蓝牙断线 ${m.wifiDisconnects??0} 次 / 协商MTU ${m.bleMtu??'—'}`;
+}
+function diagnosticReport(){const m=state.m;return JSON.stringify({connection:'BLE',firmware:m?.fw||'未知（旧固件）',pageVersion:'TuTu 1.5.0',navigation:{geographicAnchor:spatial.frame?{lat:spatial.frame.lat,lon:spatial.frame.lon,accuracy:spatial.frame.accuracy,at:spatial.frame.at}:null,body:spatial.body,obstacles:spatial.obstacles.points.length,mappedGoal:spatial.mapped,goal:spatial.mapped?state.plan.at(-1):null,phase:state.course?.nav.phase||null},socket:state.ws?.readyState,bufferedBytes:state.ws?.bufferedAmount||0,transport:{...transportStats,lastCommandAge:transportStats.lastCommandAt?Math.round(now()-transportStats.lastCommandAt):null},trail:trackStatus(),pageIssue:state.issue?.code||'OK',age:state.at?Math.round(now()-state.at):null,client:state.id,telemetry:m},null,2);}
+function send(cmd){
+ if(demo){simulate(cmd);return true;}
+ if(state.ws?.readyState!==1){transportStats.sendFailures++;return false;}
+ if(state.ws.bufferedAmount>2048){transportStats.sendFailures++;state.ws.close();return false;}
+ try{state.ws.send(cmd);if(cmd.startsWith('V')){transportStats.txCommands++;transportStats.lastCommandAt=now();}return true;}catch{transportStats.sendFailures++;state.ws.close();return false;}
+}
+function centerJoy(){state.joy=null;$('knob').style.transform='translate(0px,0px)';$('joystick').setAttribute('aria-valuenow','0');}
+function cancelMotion(disarm=false, transmit=true){state.intent=null;state.pulseHeld=false;state.pending=0;state.cruisePending=0;state.cruiseSound=false;centerJoy();state.detour=[];state.routine=null;if(state.course){state.course=null;$('courseState').textContent='路线任务已停止；再次出发前请重新生成计划。';}$('actionState').textContent='等待指令';if(transmit)send(disarm?'D':'S');if(disarm){state.requested=false;state.pending=0;}updateControls();}
+function emergency(){stopVoice();cancelMotion(true);toast('已停止，并切换到休息状态');}
+// Queue at most one explicit intent. Stop/release/background/reboot/rejection erase it.
+function requestMotion(intent){
+ if(!canRequest(intent.kind!=='pulse')){toast('请检查连接、双轮模式，或关闭其他控制页面');return false;}
+ if(state.pending)return false;
+ cancelMotion(false);state.requested=true;
+ if(owned()){state.issue=null;return executeIntent(intent);}
+ state.intent=intent;state.pending=now();
+ if(!send('A')){setIssue('DISCONNECTED');cancelMotion(true);return false;}
+ updateControls();return true;
+}
+function executeIntent(intent){
+ if(!intent)return false;
+ if(intent.kind==='pulse'){if(owned()&&state.pulseHeld){send(intent.cmd);return true;}return false;}
+ if(!canDrive())return false;
+ if(intent.kind==='action')return startAction(intent.name,true);
+ if(intent.kind==='course')return beginCourse(true);
+ if(intent.kind==='cruise'){if(!send('O'))cancelMotion(true);return true;}
+ if(intent.kind==='joy'){velocity(...mix(state.joy?.x||0,state.joy?.y||0));return true;}
+ return false;
+}
+function updateControls(){const live=fresh(), own=owned(), armed=live&&state.m.armed, dual=live&&!!state.m.dual;
+ $('bleConnect').disabled=bleChoosing||state.ws?.readyState===1;$('bleDisconnect').disabled=!bleChoosing&&state.ws?.readyState!==1;
+ $('connection').classList.toggle('online',live);$('connectionText').textContent=linkStatus();
+ $('motionState').textContent=state.pending?'正在连接控制':own?'控制已就绪':armed?'其他页面控制中':'待命 · 点按即动';$('motionState').classList.toggle('active',own);
+ $('joystick').setAttribute('aria-disabled',canRequest()?'false':'true');
+ $('modeSummary').textContent=live?(dual?'双轮遥控模式':'单轮测试模式'):'等待途途上线';
+ $('benchPanel').hidden=!live||dual;
+ document.querySelectorAll('[data-action]').forEach(b=>b.disabled=!canRequest() || (['left','right','left90','right90','greet'].includes(b.dataset.action)&&!poseOK()));
+ document.querySelectorAll('[data-pulse]').forEach(b=>b.disabled=!canRequest(false));
+ $('cancelAction').disabled=!state.routine&&!state.m?.auto;
+ updateMission();updateDiagnostic();updateCalibration();updateSpatial();
+ $('clear').disabled=!live;$('zero').disabled=!live;
+ $('controlHint').textContent=!live?'请点连接蓝牙；断开或后台后需手动重连，再明确发起运动。':!dual?'当前为单轮测试模式，双轮控制不可用。':'无需许可开关：按住圆盘即可遥控；松手即停。巡航点开始，停止后不会自行重启；断连、遇障或故障仍停车。';
+}
+function telemetry(m){if(!m || !Number.isFinite(m.x)||!Number.isFinite(m.y)||!Number.isFinite(m.yaw)||!Number.isFinite(m.boot)||!Number.isFinite(m.zero))return;
+ const old=state.m, reboot=state.lastBoot!==null&&state.lastBoot!==m.boot, zero=state.lastZero!==null&&state.lastZero!==m.zero;
+ const interrupted=state.at>0&&now()-state.at>=CONTROL_FRESH_MS;
+ if(reboot||zero){resetSpatial();state.plan=[];state.anchor=null;state.marking=false;$('map').classList.remove('marking');$('markPhone').textContent='在地图上标记';cancelMotion(true,false);toast(reboot?'设备已重启，手机标记和运动许可已清除':'坐标已归零，请重新标记手机位置');}
+ if(interrupted){state.gap=true;if(hasControlIntent()){setIssue('TELEMETRY_STALE');cancelMotion(true);}}
+ const newTrack=state.epoch!==m.epoch||reboot||state.lastBoot===null;
+ if(newTrack){loadTrack(m);state.gap=true;spatial.liveTrail=[];spatial.lastLiveAt=0;}
+ state.lastBoot=m.boot;state.lastZero=m.zero;state.epoch=m.epoch;state.m=m;state.at=now();
+ if(newTrack||interrupted)syncTrack();
+ if(state.cruisePending&&m.auto&&m.armed&&m.owner===state.id&&state.requested){
+  const play=state.cruiseSound;state.issue=null;state.cruisePending=0;state.cruiseSound=false;
+  toast('自动巡航已开始，点“停止巡航”随时结束');if(play&&$('departureSound').checked)speak('姊姊！我们出发吧！！',true);
+ }
+ if(m.armed&&m.owner===state.id&&state.requested){if(state.pending)state.issue=null;state.pending=0;const intent=state.intent;state.intent=null;if(intent)executeIntent(intent);}
+ if(old?.armed&&old.owner===state.id&&(!m.armed||m.owner!==state.id)){const reason=m.stop&&m.stop!=='OK'?m.stop:m.fault&&m.fault!=='OK'?m.fault:'PERMIT_REVOKED';if(!state.issue||!['USER_STOP','PERMIT_REVOKED'].includes(reason))setIssue(reason);cancelMotion(true,false);}
+ if(state.requested&&m.armed&&m.owner!==state.id)cancelMotion(true,false);
+ if(m.trailCap!==1&&m.pose){
+  const prev=state.trail.at(-1);
+  if(!prev||state.gap||Math.hypot(m.x-prev.x,m.y-prev.y)>=2||Math.abs(wrap(m.yaw-prev.yaw))>.06){
+   appendTrack({x:m.x,y:m.y,yaw:m.yaw,gap:state.gap,t:Date.now()});state.gap=false;
+  }
+ }else if(!m.pose)state.gap=true;
+ observeSpatial(m);scheduleTelemetryRender();
+}
+// Rendering is coalesced; incoming telemetry/ownership updates and motor sends
+// must not wait for all diagnostics, layout and map DOM to be redrawn.
+function scheduleTelemetryRender(){
+ if(renderTimer)return;
+ renderTimer=setTimeout(()=>{renderTimer=0;renderTelemetry();},120);
+}
+function renderTelemetry(){
+ const m=state.m;if(!m)return;
+ updateTrackUI();
+ $('focusPose').textContent=m.pose?`X ${(m.x/10).toFixed(1)} · Y ${(m.y/10).toFixed(1)} cm · ${(m.yaw*180/Math.PI).toFixed(0)}°`:'位姿无效';
+ $('posX').innerHTML=m.pose?`${(m.x/10).toFixed(1)}<small> cm</small>`:'—';$('posY').innerHTML=m.pose?`${(m.y/10).toFixed(1)}<small> cm</small>`:'—';$('heading').innerHTML=m.pose?`${(m.yaw*180/Math.PI).toFixed(1)}<small> °</small>`:'—';
+ $('encL').textContent=String(m.l);$('encR').textContent=String(m.r);$('velL').textContent=`${Number(m.vl).toFixed(1)} mm/s`;$('velR').textContent=`${Number(m.vr).toFixed(1)} mm/s`;
+ $('acc').textContent=m.imu&&Array.isArray(m.acc)?m.acc.map(v=>Number(v).toFixed(2)).join(' / '):'IMU 无效';$('gyro').textContent=m.imu&&Array.isArray(m.gyro)?m.gyro.map(v=>Number(v).toFixed(1)).join(' / '):'IMU 无效';
+ $('laser').textContent=m.laser>0?m.laser:'—';$('sonar').textContent=m.sonar>0?m.sonar:'—';
+ $('filterData').textContent=`滤波超声 ${m.filteredUS>0?m.filteredUS:'—'} mm · 滤波激光 ${m.filteredTof>0?m.filteredTof:'—'} mm · 温度 ${Number.isFinite(m.temp)?m.temp.toFixed(1):'—'} °C`;
+ $('poseQuality').textContent=!m.pose?'位姿无效 · 停车检查后归零':m.cal?'已设置标定参数 · 相对定位':'未标定估算 · 存在累计误差';
+ updateControls();updatePhone();scheduleMap();
+}
+function updatePhone(){$('phoneBadge').hidden=!state.anchor;if(state.anchor)$('phoneBadge').textContent=poseOK()?`距手机标记点 ${(Math.hypot(state.m.x-state.anchor.x,state.m.y-state.anchor.y)/10).toFixed(1)} cm · 估算`:'手机距离数据不可用';if(!state.anchor){$('phoneDistance').textContent='尚未标记手机';$('phoneHint').textContent='标记手机在桌面坐标中的位置，即可显示估算距离。';return;}
+ $('phoneDistance').textContent=poseOK()?`距标记手机位置 ${(Math.hypot(state.m.x-state.anchor.x,state.m.y-state.anchor.y)/10).toFixed(1)} cm（估算）`:'手机已标记 · 等待有效定位';
+ $('phoneHint').textContent=`标记点 X ${(state.anchor.x/10).toFixed(1)} / Y ${(state.anchor.y/10).toFixed(1)} cm；手机移动后请重新标记。`;
+}
+function connect(){ /* BLE requires an explicit user gesture. Never reconnect or re-arm automatically. */ }
+async function connectBle(){
+ if(bleChoosing||state.ws?.readyState===1)return;
+ if(!isSecureContext){toast('请通过HTTPS地址打开控制页，再连接蓝牙');return;}
+ bleChoosing=true;const attempt=++bleAttempt;updateControls();
+ try{
+  const socket=await TuTuBle.choose(navigator.bluetooth);
+  if(attempt!==bleAttempt||document.hidden){socket.close();return;}
+  state.ws=socket;state.id=0;state.at=0;socketStarted=now();socketSample=0;
+  socket.onmessage=e=>{
+   if(state.ws!==socket||socket.readyState!==1||document.hidden)return;
+   try{
+    const m=JSON.parse(e.data);
+    if(m.notice){if(m.command==='H')return;setIssue(m.code||'BAD_COMMAND');toast(reasonText(m.code));if(!['PULSE_COOLDOWN','AUTO_ACTIVE'].includes(m.code))cancelMotion(true);return;}
+    if(!Number.isSafeInteger(m.bleClient)||m.bleClient<=0)return;
+    if(state.id&&state.id!==m.bleClient){cancelMotion(true,false);socket.close();return;}
+    state.id=m.bleClient;telemetry(m);if(state.m===m){socketSample=state.at;reconnectDelay=750;}
+   }catch{toast('蓝牙数据解析失败，请停止并重连');socket.close();}
+  };
+  socket.onclose=()=>{
+   if(state.ws!==socket)return;state.at=0;state.id=0;state.gap=true;
+   if(hasControlIntent())setIssue('DISCONNECTED');cancelMotion(true,false);updatePhone();scheduleMap();updateControls();
+  };
+  toast('蓝牙已连接，等待设备遥测；不会自动启动运动');
+ }catch(error){toast(error.message==='BLE_UNSUPPORTED'?reasonText('BLE_UNSUPPORTED'):'蓝牙连接未完成，请检查蓝牙权限和小车供电后重试');}
+ finally{bleChoosing=false;updateControls();}
+}
+$('bleConnect').onclick=connectBle;
+$('bleDisconnect').onclick=()=>{bleAttempt++;cancelMotion(true);state.ws?.close();};
+
+function clearTaskIssue(){if(['TURN_NO_YAW','TURN_TIMEOUT'].includes(state.issue?.code)){state.issue=null;updateControls();}}
+function mix(x,y){const v=-y,w=x;let l=v+w,r=v-w;const norm=Math.max(1,Math.abs(l),Math.abs(r)),k=state.speed/norm;return [Math.round(l*k),Math.round(r*k)];}
+function velocity(l,r){if(!canDrive()){cancelMotion(true);return;}send(`V${clamp(Math.round(l),-100,100)},${clamp(Math.round(r),-100,100)}`);}
+function joyPoint(e){const r=$('joystick').getBoundingClientRect();let x=(e.clientX-r.left-r.width/2)/64,y=(e.clientY-r.top-r.height/2)/64;const len=Math.hypot(x,y);if(len>1){x/=len;y/=len;}if(len<.1)x=y=0;state.joy={x,y,pointer:e.pointerId};$('knob').style.transform=`translate(${x*59}px,${y*59}px)`;$('joystick').setAttribute('aria-valuenow',String(Math.round(Math.min(len,1)*100)));}
+$('joystick').addEventListener('pointerdown',e=>{if(!canRequest()||state.pending){toast('请等待连接与控制就绪');return;}if(state.joy)return;e.preventDefault();clearTaskIssue();if(!requestMotion({kind:'joy'}))return;$('joystick').setPointerCapture(e.pointerId);joyPoint(e);});
+$('joystick').addEventListener('pointermove',e=>{if(state.joy?.pointer===e.pointerId){e.preventDefault();joyPoint(e);}});
+for(const name of ['pointerup','pointercancel','lostpointercapture'])$('joystick').addEventListener(name,e=>{if(state.joy?.pointer===e.pointerId)cancelMotion(false);});
+const keys={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]};
+$('joystick').addEventListener('keydown',e=>{if(e.key==='Escape'){emergency();return;}if(!keys[e.key]||!canRequest()||(e.repeat&&!state.joy))return;e.preventDefault();clearTaskIssue();if(!state.joy){if(state.pending||!requestMotion({kind:'joy'}))return;}state.joy={x:keys[e.key][0],y:keys[e.key][1],key:e.key};$('knob').style.transform=`translate(${state.joy.x*59}px,${state.joy.y*59}px)`;});
+$('joystick').addEventListener('keyup',e=>{if(keys[e.key]){e.preventDefault();cancelMotion(false);}});
+$('joystick').addEventListener('blur',()=>{if(state.joy)cancelMotion(false);});
+function startAction(name,confirmed=false){if(!confirmed)return requestMotion({kind:'action',name});if(!canDrive())return false;const turns=['left','right','left90','right90','greet'];if(turns.includes(name)&&!poseOK()){toast('转向任务需要有效的航向数据');return false;}
+ cancelMotion(false);let steps;
+ if(name==='forward'||name==='back')steps=[{kind:'drive',sign:name==='forward'?1:-1,ms:500}];
+ else if(turns.includes(name)&&name!=='greet')steps=[{kind:'turn',target:(name.startsWith('left')?1:-1)*(name.endsWith('90')?Math.PI/2:Math.PI/6)}];
+ else if(name==='greet')steps=[{kind:'turn',target:Math.PI/6},{kind:'wait',ms:350},{kind:'turn',target:-Math.PI/6}];
+ else return false;
+ const names={forward:'向前一点',back:'后退一点',left:'左转 30°',right:'右转 30°',greet:'转头打招呼',left90:'左转 90°',right90:'右转 90°'};
+ clearTaskIssue();state.routine={name:names[name],steps,index:0,start:now(),total:now(),prev:state.m.yaw,angle:0,path:0};$('actionState').textContent=`执行中 · ${state.routine.name}`;updateControls();return true;
+}
+function actionTick(){const a=state.routine;if(!a)return;const s=a.steps[a.index],t=now()-a.start;
+ if(!canDrive()||now()-a.total>8000){cancelMotion(true);toast('任务已停止：连接、许可或运行时限发生变化');return;}
+ let done=false;
+ if(s.kind==='drive'){done=t>=s.ms;if(!done)velocity(state.speed*s.sign,state.speed*s.sign);}
+ if(s.kind==='wait'){done=t>=s.ms;}
+ if(s.kind==='turn'){
+  if(!poseOK()){cancelMotion(true);toast('航向无效，已停止任务');return;}
+  const delta=wrap(state.m.yaw-a.prev);a.prev=state.m.yaw;a.angle+=delta;a.path+=Math.abs(delta);
+  // Keep slider effort until the final 12 degrees, then trim only 15%; never exceed the slider/PWM limit.
+  // Wheel polarity selects physical direction; yaw magnitude stops the turn even with a reversed IMU mount.
+  const progress=Math.abs(a.angle),target=Math.abs(s.target);
+  let fault=Math.abs(delta)>Math.PI/3?'TURN_JUMP':progress>target+Math.PI/9||a.path>target+Math.PI/3?'TURN_OVERSHOOT':t>=2500?'TURN_TIMEOUT':t>=1200&&progress<Math.PI/60?'TURN_NO_YAW':null;
+  if(fault){setIssue(fault);const recoverable=['TURN_NO_YAW','TURN_TIMEOUT'].includes(fault);cancelMotion(!recoverable);$('actionState').textContent=recoverable?'本次转向已停止 · 可用摇杆继续':'转向异常 · 已停止并休息';toast(reasonText(fault));return;}
+  done=progress>=target-Math.PI/90;
+  if(!done){const remaining=Math.max(0,target-progress),power=state.speed*(remaining<Math.PI/15?.85:1),k=power*Math.sign(s.target);velocity(-k,k);}
+ }
+ if(done){send('S');a.index++;if(a.index>=a.steps.length){state.routine=null;$('actionState').textContent='任务完成';updateControls();return;}a.start=now();a.prev=state.m.yaw;a.angle=a.path=0;}
+}
+// The control timer only does lease/ownership checks and sends the latest intent.
+// Stationary held fingers still refresh V every50ms; pointermove is not a sender.
+function controlPump(){
+ const t=now();if(t-lastPumpAt<45)return;
+ if(lastPumpAt&&hasControlIntent())transportStats.maxPumpGap=Math.max(transportStats.maxPumpGap,Math.round(t-lastPumpAt));lastPumpAt=t;
+ if(!fresh()||document.hidden){
+  if(hasControlIntent()){setIssue(document.hidden?'PAGE_BACKGROUND':'TELEMETRY_STALE');cancelMotion(true);state.gap=true;}
+  return;
+ }
+ if(state.pending||!owned())return;
+ if(state.joy){if(canDrive())velocity(...mix(state.joy.x,state.joy.y));else cancelMotion(true);}
+ else if(state.course)courseTick();else actionTick();
+ // V already refreshes both command and heartbeat on the device.
+ if(owned()&&t-lastHeartbeatAt>=200&&t-transportStats.lastCommandAt>=100){send('H');lastHeartbeatAt=t;}
+}
+setInterval(controlPump,50);
+// WebKit can schedule touch/scroll and timer work differently. Both foreground
+// animation and timer paths feed the same rate-limited pump (never double-send).
+function controlFrame(){controlPump();requestAnimationFrame(controlFrame);}
+requestAnimationFrame(controlFrame);
+for(const event of ['touchstart','touchmove'])$('joystick').addEventListener(event,e=>{
+ if(state.joy||canRequest())e.preventDefault();
+},{passive:false});
+setInterval(()=>{
+ if(!demo&&!document.hidden&&state.ws?.readyState<2){
+  const limit=socketSample?SOCKET_SILENCE_MS:FIRST_SAMPLE_MS;
+  if(now()-(socketSample||socketStarted)>limit)state.ws.close();
+ }
+ if(!fresh()||document.hidden){
+  if(hasControlIntent()){
+   setIssue(document.hidden?'PAGE_BACKGROUND':'TELEMETRY_STALE');cancelMotion(true);state.gap=true;
+  }
+  updateControls();updatePhone();
+  $('sampleState').textContent=state.ws?.readyState===1&&socketSample?'遥测延迟 · 控制暂停':'等待遥测';
+  $('focusPose').textContent='遥测不可用 · 控制暂停';scheduleMap();return;
+ }
+ if(state.pending&&now()-state.pending>1200){setIssue('ARM_TIMEOUT');cancelMotion(true);toast(reasonText('ARM_TIMEOUT'));}
+ if(state.cruisePending&&now()-state.cruisePending>2500){setIssue('CRUISE_TIMEOUT');cancelMotion(true);toast('设备未确认巡航启动，已请求停车，请检查诊断');}
+ if(state.pending){updateControls();return;}
+ $('sampleState').textContent=demo?'模拟遥测':`遥测 · ${Math.round(now()-state.at)} ms 前`;
+},200);
+function background(){bleAttempt++;stopVoice();if(state.requested||state.joy||state.routine||state.course){setIssue('PAGE_BACKGROUND');cancelMotion(true);}}
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden){saveTrack();background();state.ws?.close();}
+ else if(!demo){connect();syncTrack();}
+});
+window.addEventListener('blur',()=>{if(hasControlIntent())background();});
+window.addEventListener('online',()=>{if(!demo)connect();});
+window.addEventListener('pageshow',()=>{if(!demo)connect();});
+window.addEventListener('pagehide',()=>{saveTrack();background();state.ws?.close();});
+function focusDrive(on){cancelMotion(true);document.body.classList.toggle('focus',on);$('focusBar').hidden=!on;drawMap();}
+$('focusDrive').onclick=()=>focusDrive(true);$('exitFocus').onclick=()=>focusDrive(false);
+window.addEventListener('resize',()=>{if(innerWidth>760&&document.body.classList.contains('focus'))focusDrive(false);});
+function updateCalibration(){const m=state.m,live=fresh(),active=live&&m.yawCal===1;
+ $('yawBegin').disabled=!live||demo||!!m.armed||!!state.requested||active;
+ $('yawFinish').disabled=!active;
+ $('yawStatus').textContent=!live?'等待航向数据':active?`正在记录：${(m.yawCalAngle*180/Math.PI).toFixed(1)}°。请手动向左转至真实90°，再保存。`:m.yawCal===2?`已保存方向与比例，系数 ${m.yawGain.toFixed(3)}；坐标已归零。`:m.yawCal===-1?'标定取消、数据无效或超过30秒，请重新开始。':`当前航向系数 ${Number(m.yawGain||1).toFixed(3)}。标定不会驱动电机。`;
+}
+$('yawBegin').onclick=()=>{cancelMotion(true);send('B');toast('请保持车身水平，手动向左旋转90°；30秒内完成并保存');};
+$('yawFinish').onclick=()=>{send('E');toast('已请求保存航向标定，保存后坐标归零');};
+$('copyDiagnostic').onclick=async()=>{const report=diagnosticReport();$('diagnosticReport').value=report;$('diagnosticReport').hidden=false;
+ try{if(!navigator.clipboard?.writeText)throw new Error('manual');await navigator.clipboard.writeText(report);toast('诊断已复制，可粘贴发送');}
+ catch{$('diagnosticReport').focus();$('diagnosticReport').select();toast('诊断已展开，可长按全选复制');}};
+$('stop').onclick=emergency;$('cancelAction').onclick=()=>cancelMotion(false);
+$('speed').oninput=()=>{state.speed=Number($('speed').value);$('speedValue').textContent=`${state.speed}%`;};
+document.querySelectorAll('[data-action]').forEach(b=>b.onclick=()=>startAction(b.dataset.action));
+let pulseTime=-2000;
+function beginPulse(b){
+ if(now()-pulseTime<1000||state.pending||!canRequest(false))return false;
+ // Set held AFTER cancel; confirmation only runs while this explicit press remains held.
+ cancelMotion(false);state.pulseHeld=true;state.requested=true;pulseTime=now();
+ if(owned())send(b.dataset.pulse);
+ else{state.intent={kind:'pulse',cmd:b.dataset.pulse};state.pending=now();if(!send('A'))cancelMotion(true);}
+ return true;
+}
+document.querySelectorAll('[data-pulse]').forEach(b=>{
+ b.addEventListener('pointerdown',e=>{e.preventDefault();if(beginPulse(b))b.setPointerCapture(e.pointerId);});
+ for(const n of ['pointerup','pointercancel','lostpointercapture','blur'])b.addEventListener(n,()=>{if(state.pulseHeld)cancelMotion(false);});
+ b.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&!e.repeat){e.preventDefault();beginPulse(b);}});
+ b.addEventListener('keyup',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(state.pulseHeld)cancelMotion(false);}});
+});
+$('clear').onclick=()=>{send('C');toast('已请求清空轨迹，坐标保持不变');};
+$('zero').onclick=()=>{cancelMotion(true);state.anchor=null;updatePhone();send('Z');toast('已停止并请求坐标、朝向归零');};
+function save(){try{localStorage.setItem('deskpet.studio',JSON.stringify({w:state.w,h:state.h,view:state.view}));}catch{}}
+function setView(v){state.view=v;state.marking=false;spatial.pick=false;$('map').classList.remove('marking');$('map').classList.toggle('earth-map',v==='earth');$('earth').setAttribute('aria-pressed',String(v==='earth'));$('earthTools').hidden=v!=='earth';$('earthStatus').hidden=v!=='earth';$('grid').setAttribute('aria-pressed',String(v==='grid'));$('room').setAttribute('aria-pressed',String(v==='room'));save();drawMap();}
+$('grid').onclick=()=>setView('grid');$('room').onclick=()=>setView('room');
+$('desk').onsubmit=e=>{e.preventDefault();const w=Number($('deskW').value),h=Number($('deskH').value);if(!Number.isFinite(w)||!Number.isFinite(h)||w<20||h<20||w>1000||h>1000){toast('尺寸范围为 20–1000 cm');return;}state.w=w;state.h=h;save();drawMap();toast('桌面尺寸已更新');};
+try{const p=JSON.parse(localStorage.getItem('deskpet.studio'));if(p&&p.w>=20&&p.w<=1000&&p.h>=20&&p.h<=1000){state.w=p.w;state.h=p.h;state.view=p.view==='room'?'room':'grid';}}catch{}
+$('deskW').value=state.w;$('deskH').value=state.h;
+$('markPhone').onclick=()=>{cancelMotion(true);spatial.pick=false;state.marking=!state.marking;$('map').classList.toggle('marking',state.marking);$('markPhone').textContent=state.marking?'取消标记':'在地图上标记';if(state.marking){toast('请点击地图上手机所在的位置');$('map').scrollIntoView({block:'center',behavior:'smooth'});}};
+$('map').onclick=e=>{if(spatial.pick||state.view==='earth'){spatialClick(e);return;}if(!state.marking||!transform)return;if(!poseOK()){toast('请等待有效位姿后标记');return;}const r=$('map').getBoundingClientRect(),{cx,cy,k}=transform;state.anchor={x:(e.clientX-r.left-cx)/k,y:-(e.clientY-r.top-cy)/k};state.marking=false;$('map').classList.remove('marking');$('markPhone').textContent='在地图上标记';updatePhone();drawMap();toast('手机位置已标记；手机移动后请重新标记');};
+$('removePhone').onclick=()=>{state.anchor=null;state.marking=false;$('map').classList.remove('marking');$('markPhone').textContent='在地图上标记';updatePhone();drawMap();};
+function exportTrack(points,name){
+ if(!points?.length){toast('暂无轨迹可导出');return;}
+ const csv='time_ms,x_mm,y_mm,yaw_rad,new_segment\n'+points.map(p=>[p.t,p.x,p.y,p.yaw,Number(p.gap)].join(',')).join('\n');
+ const url=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));
+ const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+$('export').onclick=()=>exportTrack(state.trail,'tutu-trail.csv');
+$('exportPrevious').onclick=()=>exportTrack(previousTrack?.points,'tutu-trail-previous.csv');
+function message(text,user=false){if(!user)speak(text);const el=document.createElement('div');el.className='message'+(user?' user':'');el.textContent=text;$('messages').append(el);while($('messages').children.length>30)$('messages').firstElementChild.remove();$('messages').scrollTop=$('messages').scrollHeight;}
+function chat(text){text=text.trim().slice(0,80);if(!text)return;message(text,true);
+ const goal=TuTuNav.parseGoal(text);
+ if(/停止|别动|不动|休息|停下/.test(text)){emergency();message('好，已请求停止并休息。下次移动需要重新开启许可。');}
+ else if(goal){previewGoal(text,goal);}
+ else if(/你好|嗨|途途|你是谁/.test(text)){message('嗨，我是途途，陪你探索一小片空间。点“开始自动巡航”，我会看着前方慢慢逛，遇障转弯，等姊姊叫停。');}
+ else if(/时间|几点|日期/.test(text)){message('现在是 '+new Date().toLocaleString('zh-CN')+'。这是手机时间。');}
+ else if(/经纬|地点|手机定位/.test(text)){message($('geoDetails').textContent);}
+ else if(/距离|多远|离我/.test(text)){message(state.anchor&&poseOK()?$('phoneDistance').textContent+'。这是到手动标记点的距离；手机移动后请重新标记。':'先展开地图设置，标记手机在桌面上的位置，我就能显示估算距离。');}
+ else if(/巡航|避障|探索/.test(text)){message('姊姊，直接点按控制、确认地面场地，再点“开始自动巡航”。我会自己向前，遇障试转，畅通后继续；点“停止巡航”就休息。聊天不会偷偷启动电机哦。');}
+ else if(/路线|终点/.test(text)){message('请先预览路线，再点“确认路线并出发”。实车还需要里程标定和场地确认。');}
+ else if(/^(前进一点|后退一点|左转(?:30|三十|90|九十)度|右转(?:30|三十|90|九十)度|打招呼)$/.test(text)){const a=/招呼/.test(text)?'greet':/左转/.test(text)?(/90|九十/.test(text)?'left90':'left'):/右转/.test(text)?(/90|九十/.test(text)?'right90':'right'):/后退/.test(text)?'back':'forward';const ok=startAction(a);message(ok?'已开始短动作，可随时点击“立即停止”。可选择 30° 或 90° 转向。':'目前不能移动。请检查连接、双轮模式和位姿，按钮会自动连接控制。');}
+ else if(/前进|后退|左转|右转|前方|后方|左前|右前/.test(text)){message('这句目标或转向不够明确，我不会移动。请用“去你前方30厘米”预览，或用动作按钮选择转向。');}
+ else if(/状态|在哪|位置|朝向/.test(text)){message(fresh()?`${owned()?'运动许可已开启':'当前未持有运动许可'}。${state.m.pose?`X ${(state.m.x/10).toFixed(1)} cm，Y ${(state.m.y/10).toFixed(1)} cm，朝向 ${(state.m.yaw*180/Math.PI).toFixed(1)}°。`:'位姿无效，请停车检查。'}${state.m.cal?'':' 当前位置是未标定估算。'}`:'尚未收到实时数据，请点击连接小车蓝牙并等待遥测。');}
+ else message('我能查看状态、查询到手机标记的距离，以及执行“前进一点 / 后退一点 / 左转30度 / 右转30度 / 左转90度 / 自动巡航 / 路线出发 / 打招呼 / 停止”。我在本地按固定指令工作。');
+}
+$('chat').onsubmit=e=>{e.preventDefault();chat($('chatInput').value);$('chatInput').value='';};document.querySelectorAll('[data-chat]').forEach(b=>b.onclick=()=>chat(b.dataset.chat));
+message('嗨，我是途途。先看看我的位置，再决定要不要动一动。按住圆盘或点开始巡航就能控制我，停止后不会自动续跑。');
+
+function updateMission(){
+ const m=state.m||{},live=fresh(),own=owned();
+ const phases={IDLE:'休息中',CRUISE:'巡航前进',BRAKE:'遇障停车',TURN:'试转避障',CHECK:'停车确认畅通'};
+ const errors={OK:'正常',HARDWARE:'传感器或显示异常',RANGE_LOST:'测距过期 / 无效',TOO_CLOSE:'距离过近',FRONT_BLOCKED:'前方障碍停车',STALL_ENCODER:'轮子或编码器无运动',SESSION_END:'本轮结束',PATH_BLOCKED:'试转后仍受阻'};
+ const modes={DUAL:'双测距在线',SONAR_ONLY:'超声备用',LASER_ONLY:'仅激光',UNAVAILABLE:'测距不可用'};
+ $('rangeHealth').textContent=live?(modes[m.rangeMode]||(m.frontReady?'有效':'未就绪')):'等待';
+ $('rangeNotice').textContent=!live?'等待实时测距':m.rangeMode==='SONAR_ONLY'?`激光${m.tofRecovery?'恢复中':'暂不可用'}，遥控使用新鲜超声数据；点“立即停止”后自动重试；${m.tofInit&&m.tofInit!=='OK'?reasonText(m.tofInit)+'。':''}${m.autoReady===0?'自动巡航暂停。':'测距仍在更新，可使用超声避障。'}`:m.rangeMode==='LASER_ONLY'?'超声暂无有效回波，遥控使用新鲜激光数据；自动巡航暂停。':m.rangeMode==='UNAVAILABLE'?'前方没有有效新读数，禁止前进。':`激光 <3cm 停车；超声 ≤12cm 自动试转，>12cm 连续3帧后前进。激光重试 ${m.tofRestarts||0} 次。`;
+ $('networkStatus').textContent=live?`BLE连接 · MTU ${m.bleMtu??'—'} · 手机互联网独立于小车；后台或断开后需手动重连`:'请点“连接小车蓝牙”，连接本身不会启动运动';
+ $('pilotState').textContent=!live?'等待':m.auto?((phases[m.phase]||m.phase)+(m.phase==='CRUISE'&&m.filteredTof<0?' · 仅超声判断':'')):state.course?'路线行驶':own?'遥控待命':'休息中';
+ $('faultState').textContent=live?(errors[m.fault]||'等待保护状态'):'等待';
+ $('avoid').textContent=m.auto?'自动巡航中':state.cruisePending?'正在启动…':'开始自动巡航';
+ $('avoid').disabled=!!m.auto||!!state.cruisePending||!!state.pending||!canRequest()||!$('groundCheck').checked;
+ $('runCourse').disabled=!canRequest()||!poseOK()||!state.plan.length||(!demo&&(!m.cal||m.routeCap!==1))||m.autoReady!==1||!$('groundCheck').checked||!!state.course;
+ $('clearCourse').disabled=!state.plan.length;
+ $('endMission').disabled=!live&&!state.requested&&!state.cruisePending;
+ const code=state.issue?.code||(m.stop&&m.stop!=='OK'?m.stop:m.fault&&m.fault!=='OK'?m.fault:null);
+ $('cruiseReason').textContent=state.cruisePending?'正在请求启动，等待小车确认…':m.auto?`正在${phases[m.phase]||m.phase}。可随时点停止巡航。`:code?`${reasonText(code)}（${code}） · 超声 ${m.sonar>0?m.sonar+'mm':'无回波'} / ${m.usAge??'—'}ms；激光 ${m.laser>0?m.laser+'mm':'无有效量程'} / ${m.tofAge??'—'}ms`:!live?'等待实时连接。':!$('groundCheck').checked?'请先确认安全地面场地，再点击开始。':'点击开始即可巡航，无需单独开启运动许可。';
+ if(state.plan.length&&poseOK())$('courseError').textContent=`偏差 ${(crossError(state.m)/10).toFixed(1)} cm · 估算`;
+}
+function crossError(p){let best=Infinity;for(let i=1;i<state.plan.length;i++){
+ const a=state.plan[i-1],b=state.plan[i],dx=b.x-a.x,dy=b.y-a.y,d=dx*dx+dy*dy,t=clamp(((p.x-a.x)*dx+(p.y-a.y)*dy)/(d||1),0,1);
+ best=Math.min(best,Math.hypot(p.x-a.x-t*dx,p.y-a.y-t*dy));}return best;
+}
+function beginAvoid(){
+ if(state.m?.auto||state.cruisePending||state.pending)return false;
+ if(!canRequest()||!$('groundCheck').checked){toast('请检查连接并确认安全地面场地');return false;}
+ // Atomic firmware start is preferred. Older firmware uses A-ack-O, never O before ownership.
+ cancelMotion(false);state.requested=true;state.cruisePending=now();state.cruiseSound=$('departureSound').checked;
+ if(state.cruiseSound)primeVoice();
+ if(state.m.cruiseCap===1||owned()){
+  if(!send('O')){setIssue('DISCONNECTED');cancelMotion(true);return false;}
+ }else{state.intent={kind:'cruise'};state.pending=now();if(!send('A')){setIssue('DISCONNECTED');cancelMotion(true);return false;}}
+ toast('正在请求自动巡航，保持页面在前台');updateControls();return true;
+}
+function makePlan(){
+ $('routeOptions').open=true;
+ const rows=$('waypoints').value.trim().split(/\n/);if(rows.length<2||rows.length>8){toast('请输入 2–8 个路线点');return false;}
+ const points=[];for(const row of rows){const pair=row.trim().split(/[,，]/);if(pair.length!==2||pair.some(v=>!v.trim())){toast('每行请输入 X,Y，例如 25,0');return false;}const [x,y]=pair.map(Number);if(!Number.isFinite(x)||!Number.isFinite(y)||Math.abs(x)>200||Math.abs(y)>200){toast('每个坐标限定在 ±200 cm 内');return false;}points.push({x:x*10,y:y*10});}
+ if(points[0].x||points[0].y){toast('第一点请设为 0,0，代表生成时途途的位置');return false;}
+ if(points.some((p,i)=>i>0&&Math.hypot(p.x-points[i-1].x,p.y-points[i-1].y)<20)){toast('相邻路线点至少间隔 2 cm');return false;}
+ cancelMotion(false);spatial.mapped=false;const base=poseOK()?state.m:{x:0,y:0,yaw:0},c=Math.cos(base.yaw),d=Math.sin(base.yaw);
+ state.plan=points.map(p=>({x:base.x+p.x*c-p.y*d,y:base.y+p.x*d+p.y*c}));
+ $('courseState').textContent=`${points.length} 个航点 · 计划已生成${!demo&&!state.m?.cal?' · 实车标定后开放执行':''}`;drawMap();updateControls();return true;
+}
+function beginCourse(confirmed=false){if(confirmed!==true)return requestMotion({kind:'course'});if(!canDrive()||!poseOK()||!state.plan.length||(!demo&&(!state.m.cal||state.m.routeCap!==1))||state.m.autoReady!==1||!$('groundCheck').checked){toast('请完成里程标定，检查1.3路线固件与双测距，确认场地和许可');return false;}
+ if(Math.hypot(state.m.x-state.plan[0].x,state.m.y-state.plan[0].y)>20){toast('途途已离开计划起点，请以当前位置重新生成计划');return false;}
+ if(spatial.mapped&&(!$('navBodyConfirmed').checked||spatial.bodyDirty)){toast('请先应用并核对车身尺寸与测距器偏移');return false;}
+ cancelMotion(false);state.course={nav:spatial.mapped?new TuTuGeo.MappedFollower(state.plan,now(),spatial.obstacles,bodyOptions()):new TuTuNav.Follower(state.plan,now()),confirmed:false,at:now(),maxError:0};send('N');$('courseState').textContent='等待设备确认路线模式 · 尚未驱动';updateControls();return true;
+}
+function courseTick(){const a=state.course;if(!a)return;
+ if(!canDrive()||!poseOK()){cancelMotion(true);toast('路线停止：位姿或运动许可失效');return;}
+ if(!a.confirmed){if(state.m.route===1)a.confirmed=true;else if(now()-a.at>1200){setIssue('ROUTE_NOT_READY');cancelMotion(true);}return;}
+ if(state.m.route!==1){setIssue('ROUTE_NOT_READY');cancelMotion(true);return;}
+ const result=a.nav.tick(state.m,now(),state.speed);a.maxError=Math.max(a.maxError,crossError(state.m));state.detour=result.detour;
+ if(result.error){setIssue(result.error);cancelMotion(true);$('courseState').textContent=`路线停止：${reasonText(result.error)}；请检查后重新规划`;message(`路线已停止。${reasonText(result.error)}，不会自行重试。`);return;}
+ if(result.done){send('S');state.course=null;state.detour=[];$('courseState').textContent=`到达终点 · 最大偏差 ${(a.maxError/10).toFixed(1)} cm（里程估算）`;toast('途途完成路线啦！');message('我到达路线终点啦，这是根据编码器和IMU估算的位置。');updateControls();return;}
+ velocity(result.l,result.r);$('courseState').textContent=result.text;
+}
+function drawPlan(ctx,X,Y){if(state.plan.length<2)return;ctx.strokeStyle='#e1a73d';ctx.lineWidth=3;ctx.setLineDash([7,6]);ctx.beginPath();state.plan.forEach((p,i)=>{if(i===0)ctx.moveTo(X(p.x),Y(p.y));else ctx.lineTo(X(p.x),Y(p.y));});ctx.stroke();ctx.setLineDash([]);
+ state.plan.forEach((p,i)=>{ctx.fillStyle=i===state.plan.length-1?'#276088':'#f2bd58';ctx.beginPath();ctx.arc(X(p.x),Y(p.y),5,0,Math.PI*2);ctx.fill();ctx.fillStyle='#496581';ctx.font='10px Segoe UI';ctx.fillText(i===0?'起点':i===state.plan.length-1?'终点':String(i+1),X(p.x)+8,Y(p.y)-8);});
+}
+$('courseForm').onsubmit=e=>{e.preventDefault();makePlan();};$('runCourse').onclick=beginCourse;$('avoid').onclick=beginAvoid;
+$('clearCourse').onclick=()=>{cancelMotion(false);spatial.mapped=false;state.plan=[];$('courseState').textContent='计划已移除';$('courseError').textContent='偏差 —';drawMap();updateControls();};
+$('groundCheck').onchange=()=>{if(!$('groundCheck').checked)cancelMotion(true);updateControls();};$('endMission').onclick=emergency;$('reinit').onclick=()=>{cancelMotion(true);send('I');toast('已停车；请保持途途静止，等待传感器重检与陀螺仪校准完成');};
+
+const TRACK_LIMIT=16000, TRACK_STORAGE='tutu-track-v1';
+let trackKey='', trackCursor=0, trackDirty=false, trackMissed=false, trackBusy=false, trackError=false;
+let previousTrack=null, storageOK=true;
+function readTrack(suffix){
+ try{return JSON.parse(localStorage.getItem(TRACK_STORAGE+suffix))||null;}
+ catch{return null;}
+}
+function storeTrack(suffix,record){
+ try{localStorage.setItem(TRACK_STORAGE+suffix,JSON.stringify(record));storageOK=true;return true;}
+ catch{storageOK=false;return false;}
+}
+function loadTrack(m){
+ if(demo){state.trail=[];return;}
+ if(trackKey)saveTrack();
+ const saved=readTrack('');
+ previousTrack=readTrack('-previous');
+ trackKey=`${m.boot}:${m.epoch??m.zero}:${m.trailCap===1?'car':'browser'}`;
+ if(saved?.key===trackKey){
+  state.trail=Array.isArray(saved.points)?saved.points.slice(-TRACK_LIMIT):[];
+  trackCursor=Number.isSafeInteger(saved.cursor)?saved.cursor:0;
+  trackMissed=Boolean(saved.missed);
+ }else{
+  if(saved?.points?.length){previousTrack=saved;storeTrack('-previous',saved);}
+  state.trail=[];trackCursor=0;trackMissed=false;
+ }
+ trackDirty=true;trackError=false;saveTrack();
+}
+function trackStatus(){
+ return {points:state.trail.length,cursor:trackCursor,missing:trackMissed,storage:storageOK,fetchError:trackError};
+}
+function saveTrack(){
+ if(hasControlIntent())return; // synchronous stringify/localStorage waits until parked
+ if(!demo&&trackDirty&&trackKey&&storeTrack('',{key:trackKey,cursor:trackCursor,missed:trackMissed,points:state.trail}))trackDirty=false;
+}
+function appendTrack(point){
+ state.trail.push(point);trackDirty=true;
+ if(state.trail.length>TRACK_LIMIT){state.trail.splice(0,500);state.trail[0].gap=true;trackMissed=true;}
+}
+function updateTrackUI(){
+ $('points').textContent=state.trail.length;
+ $('exportPrevious').hidden=!previousTrack?.points?.length;
+ $('trackStatus').textContent=[!state.m?'浏览器历史轨迹':state.m.trailCap===1?'车端记录 · 自动补传':'本页记录',trackMissed?'早期点超出保留范围':null,trackError?'补传暂不可用 · 自动重试':null,!storageOK?'浏览器存储失败 · 请先导出':null].filter(Boolean).join(' · ');
+}
+async function syncTrack(){
+ if(demo||document.hidden||trackBusy||state.m?.trailCap!==1)return;
+ if(hasControlIntent())return; // car RAM keeps recording; catch up only after release/stop
+ const key=trackKey;trackBusy=true;
+ const controller=new AbortController(), timeout=setTimeout(()=>controller.abort(),3000);
+ try{
+  // A limit per poll leaves time for live controls and other HTTP requests.
+  for(let i=0;i<4&&key===trackKey;i++){
+   const after=trackCursor;
+   const response=await fetch(`/trail?after=${after}`,{cache:'no-store',signal:controller.signal});
+   if(!response.ok)throw Error('Trail unavailable');
+   const batch=await response.json();
+   if(key!==trackKey||batch.boot!==state.lastBoot||batch.epoch!==state.epoch)return;
+   const {first,latest,earliest,uptime,points}=batch;
+   if(![first,latest,earliest,uptime].every(Number.isSafeInteger)||!Array.isArray(points)||points.length>48||first!==Math.max(after+1,earliest)||first+points.length-1>latest||points.some(row=>!Array.isArray(row)||row.length!==5||!row.every(Number.isFinite)))throw Error('Invalid trail batch');
+   const missing=first>after+1;
+   if(missing){trackMissed=true;trackDirty=true;}
+   const received=Date.now();
+   points.forEach(([ms,x,y,yaw,gap],index)=>{
+    appendTrack({x,y,yaw,gap:!!gap||(missing&&index===0),t:received-((uptime-ms)>>>0)});
+   });
+   if(points.length)trackCursor=first+points.length-1;
+   if(trackCursor>=latest||!points.length)break;
+  }
+  trackError=false;
+ }catch{if(key===trackKey)trackError=true;}
+ finally{clearTimeout(timeout);trackBusy=false;updateTrackUI();scheduleMap();}
+}
+if(!demo){
+ const saved=readTrack('');
+ previousTrack=readTrack('-previous');
+ if(Array.isArray(saved?.points)){state.trail=saved.points.slice(-TRACK_LIMIT);trackMissed=Boolean(saved.missed);}
+ updateTrackUI();
+}
+setInterval(syncTrack,1000);
+setInterval(()=>{saveTrack();updateTrackUI();},3000);
+
+let mapTimer=0;
+function scheduleMap(){
+ if(mapTimer||document.hidden)return;
+ mapTimer=setTimeout(()=>{mapTimer=0;requestAnimationFrame(drawMap);},180);
+}
+function drawMap(){const canvas=$('map'),r=canvas.getBoundingClientRect();if(!r.width||!r.height)return;const dpr=Math.min(devicePixelRatio||1,2);const width=Math.round(r.width*dpr),height=Math.round(r.height*dpr);if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height;}const ctx=canvas.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);const W=r.width,H=r.height;if(state.view==='earth'){drawEarth(ctx,W,H);return;}
+ let loX=-state.w*5,hiX=state.w*5,loY=-state.h*5,hiY=state.h*5;
+ const extend=p=>{loX=Math.min(loX,p.x);hiX=Math.max(hiX,p.x);loY=Math.min(loY,p.y);hiY=Math.max(hiY,p.y);};state.trail.forEach(extend);state.plan.forEach(extend);if(state.m?.pose)extend(state.m);if(state.anchor)extend(state.anchor);
+ const k=Math.min((W-66)/Math.max(hiX-loX,100),(H-65)/Math.max(hiY-loY,100)),cx=(W-(hiX+loX)*k)/2,cy=(H+(hiY+loY)*k)/2;transform={cx,cy,k};
+ const X=x=>cx+x*k,Y=y=>cy-y*k;
+ ctx.fillStyle=state.view==='grid'?'#f2f5f8':'#e6ecf1';ctx.fillRect(0,0,W,H);
+ if(state.view==='room'){ctx.shadowColor='#313f4920';ctx.shadowBlur=15;ctx.shadowOffsetY=5;ctx.fillStyle='#fffdf6';ctx.fillRect(X(-state.w*5),Y(state.h*5),state.w*10*k,state.h*10*k);ctx.shadowBlur=0;ctx.shadowOffsetY=0;}
+ const intervals=[10,20,50,100,200,500,1000,2000,5000,10000];const step=intervals.find(v=>v*k>=22)||10000;
+ ctx.strokeStyle=state.view==='grid'?'#d6e0e7':'#dfe6eb';ctx.lineWidth=.7;ctx.beginPath();for(let x=Math.ceil(loX/step)*step;x<=hiX;x+=step){ctx.moveTo(X(x),Y(loY));ctx.lineTo(X(x),Y(hiY));}for(let y=Math.ceil(loY/step)*step;y<=hiY;y+=step){ctx.moveTo(X(loX),Y(y));ctx.lineTo(X(hiX),Y(y));}ctx.stroke();
+ ctx.strokeStyle=state.view==='room'?'#a4b8c6':'#a7b9c6';ctx.lineWidth=state.view==='room'?4:1.3;ctx.setLineDash(state.view==='grid'?[5,5]:[]);ctx.strokeRect(X(-state.w*5),Y(state.h*5),state.w*10*k,state.h*10*k);ctx.setLineDash([]);
+ ctx.fillStyle='#8195a4';ctx.font='9px Segoe UI, sans-serif';ctx.fillText('+X →',W-42,cy-6);ctx.fillText('+Y',cx+6,14);ctx.fillText('0',cx+5,cy+13);ctx.strokeStyle='#adbbc5';ctx.beginPath();ctx.moveTo(cx-5,cy);ctx.lineTo(cx+5,cy);ctx.moveTo(cx,cy-5);ctx.lineTo(cx,cy+5);ctx.stroke();
+ drawPlan(ctx,X,Y);drawObstacleLayer(ctx,p=>({x:X(p.x),y:Y(p.y)}),k);
+ if(state.detour.length){ctx.strokeStyle='#db7656';ctx.lineWidth=2.5;ctx.setLineDash([3,5]);ctx.beginPath();state.detour.forEach((p,i)=>i?ctx.lineTo(X(p.x),Y(p.y)):ctx.moveTo(X(p.x),Y(p.y)));ctx.stroke();ctx.setLineDash([]);}
+ ctx.strokeStyle='#3b89bc';ctx.lineWidth=2.2;ctx.lineJoin='round';ctx.lineCap='round';ctx.beginPath();state.trail.forEach((p,i)=>{if(i===0||p.gap)ctx.moveTo(X(p.x),Y(p.y));else ctx.lineTo(X(p.x),Y(p.y));});ctx.stroke();ctx.fillStyle='#579ccd';for(let i=0;i<state.trail.length;i+=Math.max(1,Math.ceil(state.trail.length/150))){const p=state.trail[i];ctx.beginPath();ctx.arc(X(p.x),Y(p.y),1.8,0,Math.PI*2);ctx.fill();}
+ const m=state.m;
+ if(state.anchor){const ax=X(state.anchor.x),ay=Y(state.anchor.y);if(m?.pose){ctx.strokeStyle='#c58d64';ctx.lineWidth=1.2;ctx.setLineDash([4,5]);ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(X(m.x),Y(m.y));ctx.stroke();ctx.setLineDash([]);}ctx.fillStyle='#f6e6d8';ctx.beginPath();ctx.arc(ax,ay,13,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#a6714f';ctx.lineWidth=1.6;ctx.strokeRect(ax-4,ay-7,8,14);ctx.fillStyle='#a6714f';ctx.fillRect(ax-1,ay+4,2,1);}
+ if(m?.pose){const px=X(m.x),py=Y(m.y);ctx.save();ctx.translate(px,py);ctx.rotate(-m.yaw);ctx.globalAlpha=fresh()?1:.4;ctx.fillStyle='#c8dae6';ctx.beginPath();ctx.arc(0,0,21,0,Math.PI*2);ctx.fill();ctx.fillStyle='#304b5f';ctx.beginPath();ctx.arc(0,0,12,0,Math.PI*2);ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.moveTo(7,0);ctx.lineTo(-3,-4);ctx.lineTo(-3,4);ctx.closePath();ctx.fill();ctx.restore();}
+ const outside=m?.pose&&(Math.abs(m.x)>state.w*5||Math.abs(m.y)>state.h*5);
+ $('mapLabel').textContent=spatial.pick?'点击网格选择终点':state.marking?'点击地图标记手机':!fresh()?'等待实时数据 · 历史轨迹仅供查看':!m?.pose?'位姿无效 · 轨迹已暂停':outside?'估算位置超出设定桌面 · 请检查':'相对轨迹 · 网格 '+step/10+' cm';$('scale').textContent=`${state.w} × ${state.h} cm`;
+}
+new ResizeObserver(drawMap).observe($('map'));setView(state.view);
+function simulate(cmd){if(!sim)return;
+ if(cmd==='N'&&sim.armed){sim.route=1;}
+ else if(cmd==='O'){sim.armed=1;sim.owner=state.id;sim.auto=1;sim.phase='CRUISE';autoStart=now();}
+ else if(cmd==='A'){sim.armed=1;sim.owner=state.id;}else if(cmd==='D'){sim.armed=0;sim.owner=0;sim.auto=sim.route=0;demoL=demoR=0;}else if(cmd==='S'){sim.auto=sim.route=0;demoL=demoR=0;}
+ else if(cmd==='C')sim.epoch++;
+ else if(cmd==='I'){sim.route=0;sim.armed=sim.auto=sim.owner=0;demoL=demoR=0;sim.zero++;sim.x=sim.y=sim.yaw=0;sim.epoch++;}
+ else if(cmd==='Z'){sim.route=0;sim.x=sim.y=sim.yaw=0;sim.epoch++;sim.zero++;demoL=demoR=0;sim.armed=0;sim.owner=0;sim.auto=0;}
+ else if(/^V/.test(cmd)&&sim.armed){sim.auto=0;[demoL,demoR]=cmd.slice(1).split(',').map(Number);}
+}
+if(demo){$('demoBanner').hidden=false;$('focusLabel').textContent='同屏驾驶（演示）';state.id=1;sim={l:1280,r:1290,vl:0,vr:0,imu:1,acc:[0.01,-.01,1],gyro:[0,0,0],cruiseCap:1,routeCap:1,route:0,routeBlocked:0,rangeSeq:0,autoReady:1,usAge:10,tofAge:10,laser:650,sonar:670,filteredUS:665,filteredTof:650,frontReady:1,healthy:1,fault:'OK',auto:0,phase:'IDLE',pwm:60,temp:28.4,drive:1,dual:1,pose:1,cal:0,track:0,epoch:0,x:120,y:80,yaw:.5,armed:0,owner:0,pl:0,pr:0,zero:0,boot:1};
+ for(let i=0;i<=90;i++){const a=i/90*Math.PI*1.4;state.trail.push({x:-200+150*Math.sin(a),y:50-100*Math.cos(a),yaw:a,gap:i===0,t:Date.now()-10000+i*100});}sim.x=state.trail.at(-1).x;sim.y=state.trail.at(-1).y;state.epoch=0;
+ telemetry({...sim});setInterval(()=>{if(sim.auto){const elapsed=now()-autoStart,t=elapsed%6500;sim.phase=t<3000?'CRUISE':t<3300?'BRAKE':t<4500?'TURN':t<5000?'CHECK':'CRUISE';const sign=Math.floor(elapsed/6500)%2?-1:1;demoL=sim.phase==='TURN'?100*sign:sim.phase==='CRUISE'?100:0;demoR=sim.phase==='TURN'?-100*sign:demoL;}const dt=.1,v=(demoL+demoR)*.65/2,w=(demoR-demoL)*.012;sim.yaw=wrap(sim.yaw+w*dt);sim.x+=v*Math.cos(sim.yaw)*dt;sim.y+=v*Math.sin(sim.yaw)*dt;sim.vl=demoL*.65;sim.vr=demoR*.65;sim.l+=Math.round(sim.vl*dt*20);sim.r+=Math.round(sim.vr*dt*20);sim.gyro=[0,0,w*180/Math.PI];sim.rangeSeq++;sim.pl=demoL;sim.pr=demoR;telemetry({...sim});},100);
+ $('demoMotion').onclick=()=>{state.requested=true;state.pending=now();send('A');telemetry({...sim});startAction('greet');};
+}else connect();
+
+function speak(text,force=false){
+ if((!voiceEnabled&&!force)||!('speechSynthesis' in window)||document.hidden)return;
+ try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='zh-CN';u.rate=1.08;u.pitch=1.35;u.volume=1;
+ const voices=typeof speechSynthesis.getVoices==='function'?speechSynthesis.getVoices():[];
+ const chinese=voices.filter(v=>/^zh[-_]/i.test(v.lang||''));
+ const voice=chinese.find(v=>/ting.?ting|tingting|晓晓|xiaoxiao|甜|siri/i.test(v.name||''))||chinese.find(v=>/^zh[-_]CN$/i.test(v.lang||''))||chinese[0];if(voice)u.voice=voice;
+ u.onend=()=>{$('voiceStatus').textContent='途途可爱声线 · 手机播放，系统音色因设备而异。';};
+ u.onerror=()=>{$('voiceStatus').textContent='手机语音播放失败，请检查静音、音量和系统中文语音。';};speechSynthesis.speak(u);}catch{$('voiceStatus').textContent='当前浏览器无法播放语音，可继续文字聊天。';}
+}
+function primeVoice(){if(!('speechSynthesis' in window)){$('voiceStatus').textContent='此浏览器不支持手机语音；巡航与停止仍可正常使用。';return;}
+ try{const u=new SpeechSynthesisUtterance('途途');u.lang='zh-CN';u.volume=0;speechSynthesis.speak(u);}catch{/* Speech must never block vehicle controls. */}}
+function stopVoice(){try{window.speechSynthesis?.cancel();recognizer?.abort();}catch{}}
+$('departureSound').onchange=()=>{if(!$('departureSound').checked){state.cruiseSound=false;stopVoice();}};
+$('voiceToggle').onclick=()=>{voiceEnabled=!voiceEnabled;$('voiceToggle').setAttribute('aria-pressed',String(voiceEnabled));$('voiceToggle').textContent='可爱语音回复：'+(voiceEnabled?'开':'关');if(voiceEnabled)speak('你好，我是途途。声音由你的手机播放。');else stopVoice();};
+$('voiceTest').onclick=()=>speak('姊姊！我们出发吧！！我是途途，今天也要开开心心呀！',true);
+$('voiceInput').onclick=()=>{
+ cancelMotion(true);stopVoice();const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!window.isSecureContext||!Recognition){$('voiceStatus').textContent='当前浏览器不支持网页语音识别。请点聊天输入框，使用系统键盘的麦克风听写，再检查文字后发送。';return;}
+ try{recognizer=new Recognition();recognizer.lang='zh-CN';recognizer.continuous=false;recognizer.interimResults=false;
+ recognizer.onresult=e=>{const text=e.results?.[0]?.[0]?.transcript||'';$('chatInput').value=text.slice(0,80);$('voiceStatus').textContent='已转为文字，请检查后点发送。不会自动执行运动。';};
+ recognizer.onerror=e=>{$('voiceStatus').textContent='语音识别不可用（'+e.error+'）；请使用系统键盘听写或打字。';};
+ recognizer.onend=()=>{$('voiceInput').disabled=false;recognizer=null;};
+ $('voiceInput').disabled=true;recognizer.start();$('voiceStatus').textContent='正在听…（可能使用系统在线识别）';
+ }catch{$('voiceInput').disabled=false;$('voiceStatus').textContent='无法启动识别，请改用键盘听写。';}
+};
+function previewGoal(text,parsed=TuTuNav.parseGoal(text)){
+ if(!parsed){message('请给一个相对目标，例如“去你前方30厘米”。前方以途途当前车头为准。');return false;}
+ if(parsed.error){message(parsed.error);return false;}
+ if(!poseOK()){message('请等待有效位姿，再生成相对目标，避免把错误的位置当作起点。');return false;}
+ $('routeOptions').open=true;
+ $('waypoints').value=`0,0\n${parsed.x.toFixed(3)},${parsed.y.toFixed(3)}`;
+ if(!makePlan())return false;
+ message(`已预览“${parsed.label}”的路线，前方是我当前车头方向。黄色虚线是计划，蓝色是实际轨迹，橙色是临时绕行。尚未出发，请确认路线与场地后点“确认路线并出发”。${!demo&&!state.m.cal?' 实车距离未标定，暂不能执行厘米路线。':''}`);return true;
+}
+$('goalForm').onsubmit=e=>{e.preventDefault();previewGoal($('goalInput').value);};
+function renderGeo(){
+ $('phoneClock').textContent=new Date().toLocaleString('zh-CN',{hour12:false});
+ $('openPhoneMap').disabled=!geoFix;
+ if(!geoFix){$('geoDetails').textContent='尚无手机经纬度；与途途桌面坐标相互独立。';return;}
+ const g=geoFix,age=Math.max(0,Math.floor((Date.now()-g.at)/1000));
+ $('geoDetails').textContent=`${g.place||'地点名称未知（可手填）'} · 纬度 ${g.lat.toFixed(6)} / 经度 ${g.lon.toFixed(6)} · ${g.system} · ${g.manual?'手填位置，非实时GPS':`系统定位，精度 ±${Math.round(g.accuracy)}m`} · ${g.manual?'录入':'定位'}时间 ${new Date(g.at).toLocaleString('zh-CN')} · ${age}秒前。不是小车的GPS。`;
+}
+function setGeo(lat,lon,extra){if(!Number.isFinite(lat)||!Number.isFinite(lon)||Math.abs(lat)>90||Math.abs(lon)>180){toast('请输入有效纬度（±90）和经度（±180）');return false;}geoFix={lat,lon,at:Date.now(),...extra};renderGeo();return true;}
+$('geoForm').onsubmit=e=>{e.preventDefault();if(!$('geoLat').value.trim()||!$('geoLon').value.trim()){toast('经纬度不能为空');return;}setGeo(Number($('geoLat').value),Number($('geoLon').value),{system:$('geoSystem').value,place:$('geoPlace').value.trim(),manual:true});};
+$('phoneGeo').onclick=()=>{cancelMotion(true);const out=$('geoStatus');
+ if(demo){out.textContent='演示页不请求真实定位；可手填位置试用地图链接。';return;}
+ if(!window.isSecureContext||!navigator.geolocation){out.textContent='当前浏览器不能使用系统定位，请在下方“此刻”卡片手填经纬度并选择正确坐标系。';return;}
+ out.textContent='正在请求系统定位，请允许定位权限…';navigator.geolocation.getCurrentPosition(p=>{
+ if(setGeo(p.coords.latitude,p.coords.longitude,{system:'WGS84',manual:false,accuracy:p.coords.accuracy,at:p.timestamp,place:$('geoPlace').value.trim()}))out.textContent='手机定位已更新；这是单次定位，不会自动跟踪或上传。';
+ },e=>{out.textContent='系统定位失败（'+e.code+'），可手填经纬度；旧位置如有保留会显示采集时间。';},{enableHighAccuracy:true,timeout:10000,maximumAge:0});
+};
+$('openPhoneMap').onclick=()=>{if(!geoFix)return;if(hasControlIntent())cancelMotion(true);const g=geoFix,q=encodeURIComponent(g.place||'手机位置');
+ const coord=g.system==='GCJ02'?'gaode':'wgs84';
+ const url=`https://uri.amap.com/marker?position=${g.lon},${g.lat}&name=${q}&coordinate=${coord}&callnative=0`;
+ window.open(url,'_blank','noopener,noreferrer');};
+$('clearGeo').onclick=()=>{geoFix=null;$('geoLat').value=$('geoLon').value=$('geoPlace').value='';renderGeo();};
+setInterval(renderGeo,1000);renderGeo();
+// One local coordinate model feeds both the grid and the geographic basemap.
+function bodyOptions(){return spatial.body;}
+function resetSpatial(){spatial.frame=null;spatial.obstacles.clear();spatial.pick=false;spatial.mapped=false;spatial.center=null;spatial.fix=null;spatial.travel=0;spatial.lastPose=null;spatial.liveTrail=[];spatial.lastLiveAt=0;$('navTogether').checked=false;$('navAnchorStatus').textContent='坐标身份已变化，请重新设置地图起点。';}
+function observeSpatial(m){
+ if(m.pose){if(spatial.lastPose)spatial.travel+=Math.hypot(m.x-spatial.lastPose.x,m.y-spatial.lastPose.y);spatial.lastPose={x:m.x,y:m.y};}
+ const t=now();if(m.pose&&t-spatial.lastLiveAt>=200){spatial.liveTrail.push({x:m.x,y:m.y,gap:!spatial.lastLiveAt||t-spatial.lastLiveAt>=600});spatial.lastLiveAt=t;if(spatial.liveTrail.length>2000)spatial.liveTrail.shift();}
+ spatial.obstacles.observe(m,now(),bodyOptions().offset);
+}
+function updateSpatial(){
+ const active=!!state.course,ready=canRequest()&&poseOK()&&state.plan.length===2&&spatial.mapped&&$('groundCheck').checked&&$('navBodyConfirmed').checked&&!spatial.bodyDirty&&(demo||state.m?.cal===1)&&state.m?.routeCap===1&&state.m?.autoReady===1;
+ $('navRun').disabled=!ready||active||!!state.pending;
+ $('pickGoal').textContent=spatial.pick?'取消选择终点':'触屏选择终点';
+ $('navStatus').textContent=active?$('courseState').textContent:spatial.pick?'请点击网格或地图选择终点；不会自动出发。':spatial.mapped&&state.plan.length?`终点距起点 ${(Math.hypot(state.plan[1].x-state.plan[0].x,state.plan[1].y-state.plan[0].y)/1000).toFixed(2)}m · ${!demo&&!state.m?.cal?'请先完成里程标定':!$('navBodyConfirmed').checked?'请核对车身与传感器偏移':'确认路线与场地后出发'}`:'尚未选择导航终点；单目标20cm–5m。';
+ if(spatial.frame&&state.m?.pose){const g=spatial.frame.toGeo(state.m);$('navAnchorStatus').textContent=`小车估算 WGS84：${g.lat.toFixed(7)}, ${g.lon.toFixed(7)} · ${spatial.frame.accuracy===null?'起点精度未知':`起点系统报告精度 ±${Math.round(spatial.frame.accuracy)}m`} · 初始化后累计行程 ${(spatial.travel/1000).toFixed(2)}m，漂移未测定；非连续GPS定位。`;}
+}
+function selectSpatialGoal(p){
+ if(!poseOK()){toast('请等待有效位姿');return;}
+ const distance=Math.hypot(p.x-state.m.x,p.y-state.m.y);
+ if(!Number.isFinite(distance)||distance<200||distance>5000){toast('本版目标需距小车20cm–5m；请放大地图后重新选择');return;}
+ if(!TuTuGeo.lineFree(p,p,spatial.obstacles.points,bodyOptions().radius)){toast('目标落在疑似障碍或车身余量内，请换一个位置');return;}
+ cancelMotion(true);state.plan=[{x:state.m.x,y:state.m.y},{x:p.x,y:p.y}];spatial.mapped=true;spatial.pick=false;state.marking=false;$('map').classList.remove('marking');
+ $('routeOptions').open=true;$('courseState').textContent='已生成起终点直线，遇障时局部重规划；尚未驱动';updateControls();drawMap();toast('已选择终点，检查路线后点“确认目标并出发”');
+}
+function drawObstacleLayer(ctx,point,scale){
+ if(state.view!=='earth'){ctx.strokeStyle='#2a7eb3';ctx.lineWidth=2.2;ctx.beginPath();spatial.liveTrail.forEach((p,i)=>{const q=point(p);if(!i||p.gap)ctx.moveTo(q.x,q.y);else ctx.lineTo(q.x,q.y);});ctx.stroke();}
+ spatial.obstacles.expire(now());
+ for(const p of spatial.obstacles.points){const q=point(p);ctx.beginPath();ctx.arc(q.x,q.y,Math.max(3,p.r*scale),0,Math.PI*2);ctx.fillStyle=p.kind==='sonar'?'#ce62522b':'#cc45453b';ctx.fill();ctx.strokeStyle='#bd6059';ctx.lineWidth=1;ctx.stroke();}
+}
+function earthWorld(p,zoom){const n=256*2**zoom,lat=Math.max(-85,Math.min(85,p.lat))*Math.PI/180;return {x:(p.lon+180)/360*n,y:(1-Math.log(Math.tan(lat)+1/Math.cos(lat))/Math.PI)/2*n};}
+function earthGeo(p,zoom){const n=256*2**zoom;return {lon:p.x/n*360-180,lat:Math.atan(Math.sinh(Math.PI*(1-2*p.y/n)))*180/Math.PI};}
+function drawEarth(ctx,W,H){
+ ctx.fillStyle='#e8efec';ctx.fillRect(0,0,W,H);$('earthTools').hidden=false;$('earthStatus').hidden=false;
+ if(!spatial.frame){spatial.screen=null;ctx.fillStyle='#516776';ctx.font='14px sans-serif';ctx.fillText('先设置地图起点与车头方向',20,H/2);$('mapLabel').textContent='地图起点尚未设置';$('earthStatus').textContent='展开“地图起点、方向与车身设置”，填写或获取起点。';return;}
+ const frame=spatial.frame,m=state.m,car=m?.pose?frame.toGeo(m):{lat:frame.lat,lon:frame.lon},center=spatial.center||car,z=spatial.zoom,c=earthWorld(center,z);
+ spatial.screen={c,z,W,H};const native=Math.min(z,19),factor=2**(z-native),tile=256*factor,n=2**native;
+ for(let y=Math.floor((c.y-H/2)/tile);y<=Math.floor((c.y+H/2)/tile);y++)for(let x=Math.floor((c.x-W/2)/tile);x<=Math.floor((c.x+W/2)/tile);x++){
+  if(y<0||y>=n)continue;const tx=(x%n+n)%n,key=`${native}/${tx}/${y}`;let image=spatial.tiles.get(key);
+  if(!image){image=new Image();image.referrerPolicy='strict-origin-when-cross-origin';image.onload=()=>{if(state.view==='earth')scheduleMap();};image.onerror=()=>{spatial.tileError=true;if(state.view==='earth')scheduleMap();};image.src=`https://tile.openstreetmap.org/${key}.png`;spatial.tiles.set(key,image);if(spatial.tiles.size>32)spatial.tiles.delete(spatial.tiles.keys().next().value);}
+  if(image.complete&&image.naturalWidth)ctx.drawImage(image,x*tile-c.x+W/2,y*tile-c.y+H/2,tile,tile);
+ }
+ const point=p=>{const q=earthWorld(frame.toGeo(p),z);return {x:q.x-c.x+W/2,y:q.y-c.y+H/2};};
+ const scale=256*2**z/(2*Math.PI*6378137*Math.cos(frame.lat*Math.PI/180))/1000;
+ const line=(points,color,dash,width=2)=>{ctx.strokeStyle=color;ctx.lineWidth=width;ctx.setLineDash(dash);ctx.beginPath();points.forEach((p,i)=>{const q=point(p);if(!i||p.gap)ctx.moveTo(q.x,q.y);else ctx.lineTo(q.x,q.y);});ctx.stroke();ctx.setLineDash([]);};
+ line(state.trail,'#2a7eb3',[],2.5);line(spatial.liveTrail,'#2a7eb3',[],2.5);line(state.plan,'#c28a15',[7,5],3);line(state.detour,'#d06b3c',[3,4],2.5);drawObstacleLayer(ctx,point,scale);
+ if(state.anchor){const q=point(state.anchor);ctx.fillStyle='#aa7955';ctx.fillRect(q.x-4,q.y-6,8,12);}
+ for(const [i,p] of state.plan.entries()){const q=point(p);ctx.fillStyle='#a66f13';ctx.beginPath();ctx.arc(q.x,q.y,5,0,Math.PI*2);ctx.fill();ctx.font='11px sans-serif';ctx.fillText(i?'终点':'起点',q.x+8,q.y-8);}
+ if(m?.pose){const q=point(m);ctx.save();ctx.translate(q.x,q.y);ctx.rotate(-frame.heading(m.yaw));ctx.globalAlpha=fresh()?1:.4;ctx.fillStyle='#235f82';ctx.beginPath();ctx.moveTo(12,0);ctx.lineTo(-7,-7);ctx.lineTo(-4,0);ctx.lineTo(-7,7);ctx.closePath();ctx.fill();ctx.restore();}
+ $('earthStatus').textContent=spatial.tileError?'底图未能完整加载，请检查互联网；位置、选点和标记仍为估算。':'WGS84底图 · 黄色原始直线 / 橙色绕行 / 蓝色轨迹 / 红色疑似障碍 · 无侧后方感知';
+ $('mapLabel').textContent=spatial.pick?'点击地图选择终点':'拖动地图浏览 · 点“跟随小车”复位';$('scale').textContent=`地图缩放 ${z} · 位置估算`;
+}
+function spatialClick(e){
+ if(!spatial.pick&&!state.marking)return;
+ if(state.view==='earth'){
+  if(!spatial.frame||!spatial.screen){toast('请先设置地图起点');return;}
+  const r=$('map').getBoundingClientRect(),{c,z,W,H}=spatial.screen;
+  const p=spatial.frame.toLocal(earthGeo({x:c.x+e.clientX-r.left-W/2,y:c.y+e.clientY-r.top-H/2},z));
+  if(spatial.pick)selectSpatialGoal(p);else{state.anchor=p;state.marking=false;$('map').classList.remove('marking');$('markPhone').textContent='在地图上标记';updatePhone();drawMap();}return;
+ }
+ if(spatial.pick&&transform){const r=$('map').getBoundingClientRect(),{cx,cy,k}=transform;selectSpatialGoal({x:(e.clientX-r.left-cx)/k,y:-(e.clientY-r.top-cy)/k});}
+}
+$('earth').onclick=()=>setView('earth');
+$('earthIn').onclick=()=>{spatial.zoom=Math.min(22,spatial.zoom+1);drawMap();};
+$('earthOut').onclick=()=>{spatial.zoom=Math.max(14,spatial.zoom-1);drawMap();};
+$('earthCenter').onclick=()=>{spatial.center=null;drawMap();};
+$('pickGoal').onclick=()=>{if(!poseOK()){toast('请先连接小车并等待有效位姿');return;}cancelMotion(true);state.marking=false;spatial.pick=!spatial.pick;$('map').classList.toggle('marking',spatial.pick);updateSpatial();};
+$('navRun').onclick=()=>{if(spatial.mapped&&$('navBodyConfirmed').checked)beginCourse();};
+$('navStop').onclick=emergency;
+$('navBodyConfirmed').onchange=()=>{if(!$('navBodyConfirmed').checked&&state.course&&spatial.mapped)cancelMotion(true);updateSpatial();};
+$('clearObstacles').onclick=()=>{cancelMotion(true);spatial.obstacles.clear();drawMap();toast('已停止并清除疑似障碍；后续有效测距会重新记录');};
+$('navBodyForm').onsubmit=e=>{
+ e.preventDefault();const values=['navLength','navWidth','navOffset','navMargin','navTolerance'].map(id=>Number($(id).value)),[length,width,offset,margin,tolerance]=values.map(v=>v*10);
+ if(values.some(v=>!Number.isFinite(v))||length<50||length>1000||width<50||width>1000||offset<0||offset>length||margin<30||margin>500||tolerance<50||tolerance>300){toast('请核对尺寸；测距器偏移不能超过整车长度');return;}
+ cancelMotion(true);spatial.body={length,width,offset,margin,tolerance,radius:Math.hypot(length,width)/2+margin};spatial.bodyDirty=false;spatial.obstacles.clear();state.plan=[];spatial.mapped=false;$('navBodyConfirmed').checked=false;updateControls();drawMap();toast('尺寸已应用；请重新确认尺寸和目标');
+};
+for(const id of ['navLength','navWidth','navOffset','navMargin','navTolerance'])$(id).addEventListener('input',()=>{spatial.bodyDirty=true;$('navBodyConfirmed').checked=false;if(state.course&&spatial.mapped)cancelMotion(true);updateSpatial();});
+$('navAnchorForm').onsubmit=e=>{
+ e.preventDefault();if(!poseOK()){toast('请等待有效位姿后设置地图起点');return;}if(!$('navTogether').checked){toast('请确认起点位置和车头方向');return;}
+ const lat=Number($('navLat').value),lon=Number($('navLon').value),bearing=Number($('navBearing').value),system=$('navSystem').value;
+ if(![$('navLat').value,$('navLon').value,$('navBearing').value].every(v=>v.trim())){toast('起点和车头方向不能为空');return;}
+ const accuracy=spatial.fix&&Date.now()-spatial.fix.at<120000&&lat===spatial.fix.lat&&lon===spatial.fix.lon&&system==='WGS84'?spatial.fix.accuracy:null;
+ let frame;try{frame=new TuTuGeo.Frame({lat,lon,system,accuracy},state.m,bearing,`${state.m.boot}:${state.m.zero}`);}catch{toast('请输入有效经纬度和0–359.9°车头方向');return;}
+ cancelMotion(true);spatial.frame=frame;spatial.center=null;spatial.travel=0;spatial.lastPose=null;state.plan=[];spatial.mapped=false;updateControls();drawMap();toast('地图起点已设置；原相对轨迹仍按同一坐标换算');
+};
+$('navLocate').onclick=()=>{
+ cancelMotion(true);const out=$('navAnchorStatus');
+ if(!isSecureContext||!navigator.geolocation){out.textContent='当前页面无法获取系统定位；请检查HTTPS与定位权限，或手填起点，选择正确坐标系。';return;}
+ out.textContent='正在获取手机位置，请把手机放在小车旁…';
+ navigator.geolocation.getCurrentPosition(p=>{spatial.fix={lat:p.coords.latitude,lon:p.coords.longitude,accuracy:p.coords.accuracy,at:p.timestamp};$('navLat').value=spatial.fix.lat;$('navLon').value=spatial.fix.lon;$('navSystem').value='WGS84';$('navTogether').checked=false;out.textContent=`手机系统报告精度 ±${Math.round(p.coords.accuracy)}m。请核对车头方向，再设置起点；不会自动改变小车定位。`;},()=>{out.textContent='手机定位失败，可手填起点。';},{enableHighAccuracy:true,timeout:10000,maximumAge:0});
+};
+for(const id of ['navLat','navLon','navBearing','navSystem'])$(id).addEventListener('input',()=>{$('navTogether').checked=false;});
+let earthDrag=null;
+$('map').addEventListener('pointerdown',e=>{if(state.view!=='earth'||spatial.pick||state.marking||!spatial.screen)return;e.preventDefault();earthDrag={id:e.pointerId,x:e.clientX,y:e.clientY,c:{...spatial.screen.c},z:spatial.screen.z};$('map').setPointerCapture(e.pointerId);});
+$('map').addEventListener('pointermove',e=>{if(earthDrag?.id!==e.pointerId)return;e.preventDefault();spatial.center=earthGeo({x:earthDrag.c.x-(e.clientX-earthDrag.x),y:earthDrag.c.y-(e.clientY-earthDrag.y)},earthDrag.z);scheduleMap();});
+for(const event of ['pointerup','pointercancel','lostpointercapture'])$('map').addEventListener(event,e=>{if(earthDrag?.id===e.pointerId)earthDrag=null;});
+
+updateControls();
+})();
+</script></body></html>
