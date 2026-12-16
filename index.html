@@ -26,7 +26,7 @@
 </style></head>
 <body>
 <div class="shell">
-<header><a class="brand" href="#"><span class="brand-icon">途</span><span>途途 <small>GUIDEPET 1.7.0</small></span></a><div class="connection" id="connection"><i></i><span id="connectionText">等待连接蓝牙</span></div></header>
+<header><a class="brand" href="#"><span class="brand-icon">途</span><span>途途 <small>GUIDEPET 1.7.1</small></span></a><div class="connection" id="connection"><i></i><span id="connectionText">等待连接蓝牙</span></div></header>
 <div id="demoBanner" class="banner" hidden>交互演示 · 所有数值均为模拟数据，不会连接或控制真实小车。<button id="demoMotion">演示运动</button></div>
 <main><section class="card ble-card" style="padding:16px;margin-bottom:16px"><div class="button-row"><button id="bleConnect" class="primary">连接小车蓝牙</button><button id="bleDisconnect" class="soft" disabled>断开蓝牙</button></div><p class="hint">iPhone请在支持Web Bluetooth的浏览器（例如Bluefy）打开本HTTPS控制页。无需连接小车Wi-Fi，手机可用蜂窝网络加载地图。连接名称：TuTu-GuidePet-BLE；后台或断连后需手动重连，不会自动续跑。</p></section>
 <section class="hero"><div><div class="eyebrow">SMALL PAWS. NEW ADVENTURES.</div><h1>途途，出发去看看。</h1><p>一点好奇心，一段看得见的旅程。<span id="modeSummary">等待途途上线</span></p></div><div class="pet" aria-hidden="true"><div class="ears"></div><div class="face"><b></b><b></b><span>⌣</span></div><div class="pet-shadow"></div></div></section>
@@ -58,11 +58,11 @@
 <div class="card-head"><div><div class="eyebrow">TUTU'S ADVENTURE LOG</div><h2>途途的自动巡航 <span class="tag">GuidePet · B</span></h2></div><span class="pill">自主避障小车</span></div>
 <div class="mission-content"><p class="mission-intro">姊姊，陪途途去逛逛吧！不设目的地，遇到障碍转个弯，继续向前。</p>
 <div class="health-strip"><span>前方测距 <b id="rangeHealth">等待</b></span><span>运行状态 <b id="pilotState">休息中</b></span><span>保护 <b id="faultState">等待</b></span></div>
-<p class="hint" id="rangeNotice">激光 <3cm 停车；超声 ≤12cm 自动试转，>12cm 连续3帧后前进。</p>
+<p class="hint" id="rangeNotice">激光仅显示，不参与保护；超声 ≤12cm 自动试转，>12cm 连续3帧后前进。</p>
 <label class="ground-check"><input id="groundCheck" type="checkbox">已放在地面开阔处，并保持手机页面在前台</label>
 <p id="cruiseReason" class="notice" role="status" aria-live="polite">点击开始即可巡航，无需单独开启运动许可。</p>
 <div class="button-row"><button id="avoid" class="primary">开始自动巡航</button><button id="endMission" class="soft">停止巡航</button><button id="reinit" class="text-btn">停车并重新检测传感器</button></div>
-<p class="hint">巡航没有固定时长或30cm目标，点停止即可结束。超声≤12cm停车试转，转向后超声>12cm连续3个新帧即恢复前进，不再要求18cm；激光仅<3cm急停，≥3cm不参与提前转向或通路确认。超声≤3cm、断连、测距失效或试转无路仍停车。巡航力度固定为已测试PWM60，滑杆仅控制遥控。没有侧后方和桌边探测。</p>
+<p class="hint">巡航没有固定时长或30cm目标，点停止即可结束。超声≤12cm停车试转，转向后超声>12cm连续3个新帧即恢复前进，不再要求18cm；激光仅显示，不参与停车、避障、通路确认或启动许可；读数0或无效均不影响行驶。超声≤3cm、断连、测距失效或试转无路仍停车。巡航力度固定为已测试PWM60，滑杆仅控制遥控。没有侧后方和桌边探测。</p>
 <label class="ground-check"><input id="departureSound" type="checkbox" checked>巡航出发提示音：途途开始巡航了（手机播放）</label>
 <details id="routeOptions"><summary>可选：指定目的地与路线（不是自动巡航） ↗</summary><div class="course-head"><h3>指定路线挑战</h3><span>计划虚线 / 实际实线与圆点</span></div>
 <form id="goalForm" class="goal-form"><label for="goalInput">想去哪里？以途途当前车头为前方</label><div><input id="goalInput" maxlength="80" value="去你前方30厘米" aria-label="相对目标"><button class="primary" type="submit">预览路线</button></div></form><form id="courseForm"><label>路线点 / cm（每行 X,Y，相对起点及起始朝向）<textarea id="waypoints" rows="4" maxlength="240" spellcheck="false">0,0
@@ -89,7 +89,7 @@
     <p id="aiStatus" class="hint" aria-live="polite">录音与聊天内容会提交给配置的 AI 服务，回复由设备朗读。</p>
   </div>
 </section>
-<section class="card geo-card"><div class="card-head"><div><div class="eyebrow">HERE & NOW</div><h2>此刻 · 手机所在的地方</h2></div></div><div class="geo-content"><strong id="phoneClock"></strong><p id="geoDetails">尚无手机经纬度；与途途桌面坐标相互独立。</p><form id="geoForm" class="geo-form"><label>纬度<input id="geoLat" inputmode="decimal" placeholder="例如 31.2304" required></label><label>经度<input id="geoLon" inputmode="decimal" placeholder="例如 121.4737" required></label><label>坐标系<select id="geoSystem"><option value="WGS84">WGS84（系统定位 / Apple地图）</option><option value="GCJ02">GCJ02（高德坐标）</option></select></label><label>地点名称（自己填写）<input id="geoPlace" maxlength="60" placeholder="例如 家里的客厅"></label><button class="soft" type="submit">应用手填位置</button></form><div class="button-row"><button id="openPhoneMap" class="primary" disabled>在高德地图网页版打开 ↗</button><button id="clearGeo" class="text-btn">清除位置</button></div><p class="hint">系统定位入口在“桌面尺寸与手机位置”。请在当前浏览器中允许定位权限，可从地图取得经纬度后手填。不会自动上传坐标；点打开地图才交给地图服务，可能需要互联网。没有逆地理编码服务，地址不自动猜测。GPS 无法测量30cm距离。</p></div></section><section class="card telemetry-card"><div class="card-head"><div><div class="eyebrow">UNDER THE HOOD</div><h2>每一个变化，都有回声</h2></div><span id="sampleState" class="muted">等待遥测</span></div><div class="sensor-grid"><div><span>左编码器 / 速度</span><strong id="encL">—</strong><small id="velL">— mm/s</small></div><div><span>右编码器 / 速度</span><strong id="encR">—</strong><small id="velR">— mm/s</small></div><div><span>IMU 加速度 · g</span><strong id="acc">—</strong><small>X / Y / Z</small></div><div><span>IMU 角速度 · °/s</span><strong id="gyro">—</strong><small>X / Y / Z</small></div><div><span>激光距离</span><strong id="laser">—</strong><small>mm</small></div><div><span>超声距离</span><strong id="sonar">—</strong><small>mm</small></div></div><p class="hint sensor-foot" id="filterData">等待滤波距离与温度</p></section>
+<section class="card geo-card"><div class="card-head"><div><div class="eyebrow">HERE & NOW</div><h2>此刻 · 手机所在的地方</h2></div></div><div class="geo-content"><strong id="phoneClock"></strong><p id="geoDetails">尚无手机经纬度；与途途桌面坐标相互独立。</p><form id="geoForm" class="geo-form"><label>纬度<input id="geoLat" inputmode="decimal" placeholder="例如 31.2304" required></label><label>经度<input id="geoLon" inputmode="decimal" placeholder="例如 121.4737" required></label><label>坐标系<select id="geoSystem"><option value="WGS84">WGS84（系统定位 / Apple地图）</option><option value="GCJ02">GCJ02（高德坐标）</option></select></label><label>地点名称（自己填写）<input id="geoPlace" maxlength="60" placeholder="例如 家里的客厅"></label><button class="soft" type="submit">应用手填位置</button></form><div class="button-row"><button id="openPhoneMap" class="primary" disabled>在高德地图网页版打开 ↗</button><button id="clearGeo" class="text-btn">清除位置</button></div><p class="hint">系统定位入口在“桌面尺寸与手机位置”。请在当前浏览器中允许定位权限，可从地图取得经纬度后手填。不会自动上传坐标；点打开地图才交给地图服务，可能需要互联网。没有逆地理编码服务，地址不自动猜测。GPS 无法测量30cm距离。</p></div></section><section class="card telemetry-card"><div class="card-head"><div><div class="eyebrow">UNDER THE HOOD</div><h2>每一个变化，都有回声</h2></div><span id="sampleState" class="muted">等待遥测</span></div><div class="sensor-grid"><div><span>左编码器 / 速度</span><strong id="encL">—</strong><small id="velL">— mm/s</small></div><div><span>右编码器 / 速度</span><strong id="encR">—</strong><small id="velR">— mm/s</small></div><div><span>IMU 加速度 · g</span><strong id="acc">—</strong><small>X / Y / Z</small></div><div><span>IMU 角速度 · °/s</span><strong id="gyro">—</strong><small>X / Y / Z</small></div><div><span>激光距离（仅显示）</span><strong id="laser">—</strong><small>mm</small></div><div><span>超声距离</span><strong id="sonar">—</strong><small>mm</small></div></div><p class="hint sensor-foot" id="filterData">等待滤波距离与温度</p></section>
 </div><footer>途途 · 与你共享一小片桌面 <span>相对里程推算 · 不具备桌边防跌落</span></footer>
 </main></div><div id="focusBar" hidden><span><span id="focusLabel">同屏驾驶</span> · <b id="focusPose">等待定位</b></span><button id="exitFocus">退出 ✕</button></div><div id="toast" role="status" hidden></div>
 <script>/* Local, bounded waypoint follower. No network or hardware access; also tested in Node. */
@@ -107,7 +107,7 @@ function parseGoal(text){
  const dir=h[1],angle=/左前/.test(dir)?Math.PI/4:/右前/.test(dir)?-Math.PI/4:/左/.test(dir)?Math.PI/2:/右/.test(dir)?-Math.PI/2:/后/.test(dir)?Math.PI:0;
  return {cm:n,x:n*Math.cos(angle),y:n*Math.sin(angle),label:`${dir}${n}厘米`};
 }
-function readings(m){return [m.sonar,m.filteredUS,m.laser,m.filteredTof].filter(v=>Number.isFinite(v)&&v>0);}
+function readings(m){return [m.sonar,m.filteredUS].filter(v=>Number.isFinite(v)&&v>0);}
 class Follower{
  constructor(plan,t){this.plan=plan.map(p=>({...p}));this.index=1;this.began=this.phaseAt=this.leg=t;this.phase='FOLLOW';this.detours=0;this.detour=null;this.detourPath=[];this.clearFrames=0;this.lastSeq=null;this.turn=null;this.lastYaw=null;this.maxError=0;}
  enter(phase,t){this.phase=phase;this.phaseAt=t;this.turn=null;}
@@ -123,13 +123,13 @@ class Follower{
  tick(m,t,speed=100){
   if(this.phase==='ERROR'||this.phase==='DONE')return this.result();
   if(!m.pose||![m.x,m.y,m.yaw].every(Number.isFinite))return this.fail('POSE_LOST');
-  if(m.autoReady!==1||!Number.isFinite(m.usAge)||!Number.isFinite(m.tofAge)||m.usAge<0||m.tofAge<0||m.usAge>=450||m.tofAge>=350)return this.fail('RANGE_LOST');
+  if(m.autoReady!==1||!Number.isFinite(m.usAge)||m.usAge<0||m.usAge>=450)return this.fail('RANGE_LOST');
   this.delta=this.lastYaw===null?0:wrap(m.yaw-this.lastYaw);this.lastYaw=m.yaw;
   if(Math.abs(this.delta)>Math.PI/3)return this.fail('TURN_JUMP');
-  // Same split policy as firmware: sonar early avoidance, laser emergency only.
+  // Sonar-only protection, matching firmware.
   const sonar=[m.sonar,m.filteredUS].filter(v=>Number.isFinite(v)&&v>0),sonarNear=sonar.length?Math.min(...sonar):0;
-  const laser=[m.laser,m.filteredTof].filter(v=>Number.isFinite(v)&&v>0);
-  if(sonarNear<=30||laser.some(v=>v<30))return this.fail('TOO_CLOSE');
+  if(sonarNear<=30)return this.fail('TOO_CLOSE');
+  if(!sonarNear)return this.fail('RANGE_LOST');
   const power=Math.max(0,Math.min(100,Number.isFinite(speed)?speed:0)),goal=this.detour||this.plan[this.index];
   if(!goal)return this.fail('BAD_PLAN');
   const dist=Math.hypot(goal.x-m.x,goal.y-m.y);
@@ -216,8 +216,7 @@ class Obstacles{
   this.sequence=m.rangeSeq;
   // Only use close, fresh returns. Sonar direction is uncertain, not a surveyed wall.
   const sonar=m.usAge>=0&&m.usAge<450?Math.min(...[m.sonar,m.filteredUS].filter(v=>Number.isFinite(v)&&v>0)):Infinity;
-  const laser=m.tofAge>=0&&m.tofAge<350?Math.min(...[m.laser,m.filteredTof].filter(v=>Number.isFinite(v)&&v>0)):Infinity;
-  for(const [distance,kind] of [[sonar,'sonar'],[laser,'laser']]){
+  for(const [distance,kind] of [[sonar,'sonar']]){
    if(!Number.isFinite(distance)||distance>1200)continue;
    const p={x:m.x+(distance+offset)*Math.cos(m.yaw),y:m.y+(distance+offset)*Math.sin(m.yaw),r:kind==='sonar'?Math.max(35,distance*.25):25,kind,at:t,hits:1};
    const old=this.points.find(q=>q.kind===kind&&Math.hypot(q.x-p.x,q.y-p.y)<60);
@@ -295,10 +294,10 @@ class MappedFollower{
  tick(m,t,speed=100){
   if(this.phase==='ERROR'||this.phase==='DONE')return this.result();
   if(!m.pose||!finitePose(m))return this.fail('POSE_LOST');
-  if(m.autoReady!==1||![m.usAge,m.tofAge].every(Number.isFinite)||m.usAge<0||m.tofAge<0||m.usAge>=450||m.tofAge>=350)return this.fail('RANGE_LOST');
-  const sonar=Math.min(...[m.sonar,m.filteredUS].filter(v=>Number.isFinite(v)&&v>0)),laser=Math.min(...[m.laser,m.filteredTof].filter(v=>Number.isFinite(v)&&v>0));
+  if(m.autoReady!==1||!Number.isFinite(m.usAge)||m.usAge<0||m.usAge>=450)return this.fail('RANGE_LOST');
+  const sonar=Math.min(...[m.sonar,m.filteredUS].filter(v=>Number.isFinite(v)&&v>0));
   if(!Number.isFinite(sonar))return this.fail('RANGE_LOST');
-  if(sonar<=30||laser<30)return this.fail('TOO_CLOSE');
+  if(sonar<=30)return this.fail('TOO_CLOSE');
   const delta=this.lastYaw===null?0:wrap(m.yaw-this.lastYaw);this.lastYaw=m.yaw;
   if(Math.abs(delta)>Math.PI/3)return this.fail('TURN_JUMP');
   if(Math.hypot(m.x-this.goal.x,m.y-this.goal.y)<=this.tolerance&&lineFree(m,this.goal,this.obstacles.points,this.radius)){this.phase='DONE';return {...this.result(),done:true};}
@@ -554,7 +553,7 @@ function updateDiagnostic(){
  $('diagnosticData').textContent=`最后停车：${reasonText(m.stop||m.fault)}；超声 ${m.sonar>0?m.sonar+'mm':'无回波'} / ${age(m.usAge)}；激光 ${m.laser>0?m.laser+'mm':'无有效量程'} / ${age(m.tofAge)}；激光启动 ${reasonText(m.tofInit)} / 型号 ${m.tofModel??'—'} / 中断 ${m.tofIRQ??'—'} / 通信码 ${m.tofI2C??'—'} / 完成帧 ${m.tofFrames??'—'} / 通信错误累计 ${m.tofBusErrors??'—'}；IMU ${m.imu?'在线':'异常'} / ${age(m.imuAge)}；OLED ${m.oled===undefined?'未知':m.oled?'在线':'异常'} / ${age(m.oledAge)}；编码器 L ${m.l} / R ${m.r}`;
  if(m.rxCommands!==undefined)$('diagnosticData').textContent+=`；网页发轮速 ${transportStats.txCommands} / 车端收到 ${m.rxCommands}；车端指令年龄 ${age(m.commandAge)} / 运动中最大间隔 ${age(m.maxCommandGap)}；蓝牙断线 ${m.wifiDisconnects??0} 次 / 协商MTU ${m.bleMtu??'—'}`;
 }
-function diagnosticReport(){const m=state.m;return JSON.stringify({connection:'BLE',firmware:m?.fw||'未知（旧固件）',pageVersion:'TuTu 1.7.0',navigation:{geographicAnchor:spatial.frame?{lat:spatial.frame.lat,lon:spatial.frame.lon,accuracy:spatial.frame.accuracy,at:spatial.frame.at}:null,body:spatial.body,obstacles:spatial.obstacles.points.length,mappedGoal:spatial.mapped,goal:spatial.mapped?state.plan.at(-1):null,phase:state.course?.nav.phase||null},socket:state.ws?.readyState,bufferedBytes:state.ws?.bufferedAmount||0,transport:{...transportStats,lastCommandAge:transportStats.lastCommandAt?Math.round(now()-transportStats.lastCommandAt):null},trail:trackStatus(),pageIssue:state.issue?.code||'OK',age:state.at?Math.round(now()-state.at):null,client:state.id,telemetry:m},null,2);}
+function diagnosticReport(){const m=state.m;return JSON.stringify({connection:'BLE',firmware:m?.fw||'未知（旧固件）',pageVersion:'TuTu 1.7.1',navigation:{geographicAnchor:spatial.frame?{lat:spatial.frame.lat,lon:spatial.frame.lon,accuracy:spatial.frame.accuracy,at:spatial.frame.at}:null,body:spatial.body,obstacles:spatial.obstacles.points.length,mappedGoal:spatial.mapped,goal:spatial.mapped?state.plan.at(-1):null,phase:state.course?.nav.phase||null},socket:state.ws?.readyState,bufferedBytes:state.ws?.bufferedAmount||0,transport:{...transportStats,lastCommandAge:transportStats.lastCommandAt?Math.round(now()-transportStats.lastCommandAt):null},trail:trackStatus(),pageIssue:state.issue?.code||'OK',age:state.at?Math.round(now()-state.at):null,client:state.id,telemetry:m},null,2);}
 function send(cmd){
  if(demo){simulate(cmd);return true;}
  if(state.ws?.readyState!==1){transportStats.sendFailures++;return false;}
@@ -637,7 +636,7 @@ function renderTelemetry(){
  $('posX').innerHTML=m.pose?`${(m.x/10).toFixed(1)}<small> cm</small>`:'—';$('posY').innerHTML=m.pose?`${(m.y/10).toFixed(1)}<small> cm</small>`:'—';$('heading').innerHTML=m.pose?`${(m.yaw*180/Math.PI).toFixed(1)}<small> °</small>`:'—';
  $('encL').textContent=String(m.l);$('encR').textContent=String(m.r);$('velL').textContent=`${Number(m.vl).toFixed(1)} mm/s`;$('velR').textContent=`${Number(m.vr).toFixed(1)} mm/s`;
  $('acc').textContent=m.imu&&Array.isArray(m.acc)?m.acc.map(v=>Number(v).toFixed(2)).join(' / '):'IMU 无效';$('gyro').textContent=m.imu&&Array.isArray(m.gyro)?m.gyro.map(v=>Number(v).toFixed(1)).join(' / '):'IMU 无效';
- $('laser').textContent=m.laser>0?m.laser:'—';$('sonar').textContent=m.sonar>0?m.sonar:'—';
+ $('laser').textContent=Number.isFinite(m.laser)&&m.laser>=0?m.laser:'—';$('sonar').textContent=m.sonar>0?m.sonar:'—';
  $('filterData').textContent=`滤波超声 ${m.filteredUS>0?m.filteredUS:'—'} mm · 滤波激光 ${m.filteredTof>0?m.filteredTof:'—'} mm · 温度 ${Number.isFinite(m.temp)?m.temp.toFixed(1):'—'} °C`;
  $('poseQuality').textContent=!m.pose?'位姿无效 · 停车检查后归零':m.cal?'已设置标定参数 · 相对定位':'未标定估算 · 存在累计误差';
  updateControls();updatePhone();scheduleMap();
@@ -837,9 +836,9 @@ function updateMission(){
  const m=state.m||{},live=fresh(),own=owned();
  const phases={IDLE:'休息中',CRUISE:'巡航前进',BRAKE:'遇障停车',TURN:'试转避障',CHECK:'停车确认畅通'};
  const errors={OK:'正常',HARDWARE:'传感器或显示异常',RANGE_LOST:'测距过期 / 无效',TOO_CLOSE:'距离过近',FRONT_BLOCKED:'前方障碍停车',STALL_ENCODER:'轮子或编码器无运动',SESSION_END:'本轮结束',PATH_BLOCKED:'试转后仍受阻'};
- const modes={DUAL:'双测距在线',SONAR_ONLY:'超声备用',LASER_ONLY:'仅激光',UNAVAILABLE:'测距不可用'};
+ const modes={DUAL:'旧固件双测距',SONAR_ONLY:'超声保护',LASER_ONLY:'超声不可用',UNAVAILABLE:'超声不可用'};
  $('rangeHealth').textContent=live?(modes[m.rangeMode]||(m.frontReady?'有效':'未就绪')):'等待';
- $('rangeNotice').textContent=!live?'等待实时测距':m.rangeMode==='SONAR_ONLY'?`激光${m.tofRecovery?'恢复中':'暂不可用'}，遥控使用新鲜超声数据；点“立即停止”后自动重试；${m.tofInit&&m.tofInit!=='OK'?reasonText(m.tofInit)+'。':''}${m.autoReady===0?'自动巡航暂停。':'测距仍在更新，可使用超声避障。'}`:m.rangeMode==='LASER_ONLY'?'超声暂无有效回波，遥控使用新鲜激光数据；自动巡航暂停。':m.rangeMode==='UNAVAILABLE'?'前方没有有效新读数，禁止前进。':`激光 <3cm 停车；超声 ≤12cm 自动试转，>12cm 连续3帧后前进。激光重试 ${m.tofRestarts||0} 次。`;
+ $('rangeNotice').textContent=!live?'等待实时测距':m.laserProtection===0?'超声参与保护与避障；激光仅显示，不参与停车、绕行或就绪判断。超声 ≤12cm 自动试转，>12cm 连续3帧后前进。':'当前固件仍可能使用激光保护，请更新为1.7.1。';
  $('networkStatus').textContent=live?`BLE连接 · MTU ${m.bleMtu??'—'} · 手机互联网独立于小车；后台或断开后需手动重连`:'请点“连接小车蓝牙”，连接本身不会启动运动';
  $('pilotState').textContent=!live?'等待':m.auto?((phases[m.phase]||m.phase)+(m.phase==='CRUISE'&&m.filteredTof<0?' · 仅超声判断':'')):state.course?'路线行驶':own?'遥控待命':'休息中';
  $('faultState').textContent=live?(errors[m.fault]||'等待保护状态'):'等待';
@@ -877,7 +876,7 @@ function makePlan(){
  state.plan=points.map(p=>({x:base.x+p.x*c-p.y*d,y:base.y+p.x*d+p.y*c}));
  $('courseState').textContent=`${points.length} 个航点 · 计划已生成${!demo&&!state.m?.cal?' · 实车标定后开放执行':''}`;drawMap();updateControls();return true;
 }
-function beginCourse(confirmed=false){if(state.m?.calProvisional===1&&!$('routeAccuracyCheck').checked){toast('请先确认里程累计误差提示');return false;}if(confirmed!==true){primeVoice();return requestMotion({kind:'course'});}if(!canDrive()||!poseOK()||!state.plan.length||(!demo&&state.m.continuousRouteCap!==1)||(!demo&&(!state.m.cal||state.m.routeCap!==1))||state.m.autoReady!==1||!$('groundCheck').checked){toast('请完成里程标定，检查1.7连续导航固件与双测距，确认场地和许可');return false;}
+function beginCourse(confirmed=false){if(state.m?.calProvisional===1&&!$('routeAccuracyCheck').checked){toast('请先确认里程累计误差提示');return false;}if(confirmed!==true){primeVoice();return requestMotion({kind:'course'});}if(!canDrive()||!poseOK()||!state.plan.length||(!demo&&state.m.continuousRouteCap!==1)||(!demo&&(!state.m.cal||state.m.routeCap!==1))||state.m.autoReady!==1||!$('groundCheck').checked){toast('请完成里程标定，检查1.7连续导航固件与超声测距，确认场地和许可');return false;}
  if(Math.hypot(state.m.x-state.plan[0].x,state.m.y-state.plan[0].y)>20){toast('途途已离开计划起点，请以当前位置重新生成计划');return false;}
  if(spatial.mapped&&(!$('navBodyConfirmed').checked||spatial.bodyDirty)){toast('请先应用并核对车身尺寸与测距器偏移');return false;}
  cancelMotion(false);state.course={nav:new TuTuGeo.MappedFollower(state.plan.slice(0,2),now(),spatial.obstacles,bodyOptions()),waypointIndex:1,confirmed:false,at:now(),maxError:0};send('N');$('courseState').textContent='等待设备确认路线模式 · 尚未驱动';updateControls();return true;
@@ -1246,7 +1245,7 @@ $('voiceRate').value=voicePreferences.rate;$('voiceRateValue').textContent=voice
 function tapGoReady(){return canRequest()&&poseOK()&&state.m?.healthy===1&&state.m?.autoReady===1&&(demo||state.m?.continuousRouteCap===1)&&$('groundCheck').checked&&$('navBodyConfirmed').checked&&!spatial.bodyDirty&&(state.m?.calProvisional!==1||$('routeAccuracyCheck').checked);}
 $('tapGo').onchange=()=>{
  cancelMotion(false);
- if($('tapGo').checked&&!tapGoReady()){$('tapGo').checked=false;toast('请连接1.7.0固件，确认场地、车身与估算参数后启用');}
+ if($('tapGo').checked&&!tapGoReady()){$('tapGo').checked=false;toast('请连接1.7.1固件，确认场地、车身与估算参数后启用');}
  spatial.pick=$('tapGo').checked;state.marking=false;$('map').classList.toggle('marking',spatial.pick);updateControls();
 };
 updateControls();
